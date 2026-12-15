@@ -1,19 +1,68 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MagneticButton } from '@/components/animations/MagneticButton';
 import { Reveal } from '@/components/animations/Reveal';
 import { ProjectVisual } from '@/components/common/ProjectVisual';
 import { PROJECTS } from '@/data/projects';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { STUDIO_CONFIG } from '@/lib/env';
+import type { ProjectCategory, ProjectItem } from '@/types';
 
 export default function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>();
-  const project = PROJECTS.find((item) => item.slug === slug);
+  const staticProject = PROJECTS.find((item) => item.slug === slug);
+  const [liveProject, setLiveProject] = useState<ProjectItem | null>(null);
+  const [loading, setLoading] = useState(!staticProject && Boolean(slug));
+
+  useEffect(() => {
+    if (staticProject || !slug) {
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    fetch(`${STUDIO_CONFIG.apiBaseUrl}/content/projects/${encodeURIComponent(slug)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { data?: Record<string, unknown> } | null) => {
+        const item = body?.data;
+        if (!item) return;
+        setLiveProject({
+          id: String(item._id || item.slug),
+          slug: String(item.slug),
+          title: String(item.title),
+          category: item.category as ProjectCategory,
+          isDemo: false,
+          year: 'Live',
+          shortDescription: String(item.shortDescription),
+          overview: String(item.overview),
+          challenge: String(item.challenge || ''),
+          approach: String(item.approach || ''),
+          imageUrl: String(item.imageUrl || ''),
+          architecture: (item.architecture as string[]) || [],
+          deliverables: (item.deliverables as string[]) || [],
+          visualTheme: { primary: '#087BFA', secondary: '#06BBD9', pattern: 'orbital' },
+          aspect: (item.aspect as ProjectItem['aspect']) || 'wide',
+        });
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, [slug, staticProject]);
+
+  const project = staticProject || liveProject;
 
   usePageMeta(
     project ? `${project.title} — The Visarg Galaxy` : 'Project Not Found — The Visarg Galaxy',
     project?.shortDescription || 'Explore project architecture and design details.'
   );
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center pt-28">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#06BBD9] border-t-transparent" />
+      </div>
+    );
+  }
 
   if (!project) {
     return (

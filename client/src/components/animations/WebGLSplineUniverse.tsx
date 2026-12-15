@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { useTheme } from '@/context/ThemeContext';
+import { useTheme } from '@/hooks/useTheme';
 import { useDeviceProfile } from '@/hooks/useDeviceProfile';
 
 interface WebGLSplineUniverseProps {

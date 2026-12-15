@@ -35,6 +35,26 @@ router.get('/projects', async (_req, res, next) => {
   }
 });
 
+router.get('/projects/:slug', async (req, res, next) => {
+  try {
+    if (!isDatabaseConnected()) {
+      res.status(404).json({ success: false, message: 'Project not found.' });
+      return;
+    }
+    const item = await Project.findOne({
+      slug: req.params.slug.toLowerCase(),
+      isPublished: true,
+    }).lean();
+    if (!item) {
+      res.status(404).json({ success: false, message: 'Project not found.' });
+      return;
+    }
+    res.status(200).json({ success: true, data: item });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get('/blogs', async (_req, res, next) => {
   try {
     if (!isDatabaseConnected()) {
@@ -43,6 +63,26 @@ router.get('/blogs', async (_req, res, next) => {
     }
     const items = await BlogPost.find({ isPublished: true }).sort({ createdAt: -1 }).lean();
     res.status(200).json({ success: true, data: items });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get('/blogs/:slug', async (req, res, next) => {
+  try {
+    if (!isDatabaseConnected()) {
+      res.status(404).json({ success: false, message: 'Article not found.' });
+      return;
+    }
+    const item = await BlogPost.findOne({
+      slug: req.params.slug.toLowerCase(),
+      isPublished: true,
+    }).lean();
+    if (!item) {
+      res.status(404).json({ success: false, message: 'Article not found.' });
+      return;
+    }
+    res.status(200).json({ success: true, data: item });
   } catch (error) {
     next(error);
   }

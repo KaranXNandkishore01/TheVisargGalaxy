@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { VisargLogo } from '@/components/common/VisargLogo';
 import { MagneticButton } from '@/components/animations/MagneticButton';
-import { useTheme } from '@/context/ThemeContext';
+import { useTheme } from '@/hooks/useTheme';
 import { AUTH_CHANGE_EVENT, getAdminToken } from '@/services/managementApi';
 
 interface NavItem {

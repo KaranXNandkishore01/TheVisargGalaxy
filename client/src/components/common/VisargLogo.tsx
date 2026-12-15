@@ -1,4 +1,4 @@
-import { useTheme } from '@/context/ThemeContext';
+import { useTheme } from '@/hooks/useTheme';
 import { STUDIO_CONFIG } from '@/lib/env';
 
 interface VisargLogoProps {

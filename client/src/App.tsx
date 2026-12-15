@@ -13,6 +13,7 @@ const Contact = lazy(() => import('@/pages/Contact'));
 const Legal = lazy(() => import('@/pages/Legal'));
 const AdminLogin = lazy(() => import('@/pages/AdminLogin'));
 const AdminDashboard = lazy(() => import('@/pages/AdminDashboard'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
 function PageFallback() {
   return (
@@ -40,7 +41,7 @@ export default function App() {
             <Route path="/terms" element={<Legal mode="terms" />} />
             <Route path="/login" element={<AdminLogin />} />
             <Route path="/management" element={<AdminDashboard />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </MainLayout>
