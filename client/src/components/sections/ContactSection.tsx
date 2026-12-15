@@ -145,7 +145,7 @@ export function ContactSection() {
               <form
                 onSubmit={handleSubmit(onSubmit)}
                 noValidate
-                className="rounded-3xl border border-white/[0.08] bg-[#050505]/85 p-6 sm:p-10"
+                className="rounded-3xl border border-white/[0.12] bg-[#080D1B]/60 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-colors duration-300 hover:border-[#06BBD9]/35 sm:p-10"
               >
                 {/* Honeypot field for spam protection */}
                 <div className="hidden" aria-hidden="true">

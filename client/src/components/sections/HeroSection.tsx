@@ -1,38 +1,52 @@
 import {
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
-import { useRef } from 'react';
-import { CosmicParticles } from '@/components/animations/CosmicParticles';
+import { useRef, useState } from 'react';
 import { MagneticButton } from '@/components/animations/MagneticButton';
+import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
+import { WebGLSplineUniverse } from '@/components/animations/WebGLSplineUniverse';
 import { STUDIO_CONFIG } from '@/lib/env';
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [scrollProg, setScrollProg] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   });
 
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    setScrollProg(latest);
+  });
+
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const visualOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
+  const visualOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.15]);
+
+  // 3D Portal Doors that swing & slide open as you scroll down
+  const leftGateX = useTransform(scrollYProgress, [0, 0.55], ['0%', '-105%']);
+  const rightGateX = useTransform(scrollYProgress, [0, 0.55], ['0%', '105%']);
+  const leftGateRotateY = useTransform(scrollYProgress, [0, 0.55], [0, 26]);
+  const rightGateRotateY = useTransform(scrollYProgress, [0, 0.55], [0, -26]);
+  const gateOpacity = useTransform(scrollYProgress, [0, 0.45], [0.55, 0]);
 
   // Interactive 3D mouse-driven perspective for the background Visarg symbol
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
   const smoothPointerX = useSpring(pointerX, { stiffness: 110, damping: 24 });
   const smoothPointerY = useSpring(pointerY, { stiffness: 110, damping: 24 });
-  const symbolRotateX = useTransform(smoothPointerY, [0, 1], [10, -10]);
-  const symbolRotateY = useTransform(smoothPointerX, [0, 1], [-12, 12]);
-  const symbolShiftX = useTransform(smoothPointerX, [0, 1], [-14, 14]);
-  const symbolShiftY = useTransform(smoothPointerY, [0, 1], [-14, 14]);
+  const symbolRotateX = useTransform(smoothPointerY, [0, 1], [12, -12]);
+  const symbolRotateY = useTransform(smoothPointerX, [0, 1], [-14, 14]);
+  const symbolShiftX = useTransform(smoothPointerX, [0, 1], [-18, 18]);
+  const symbolShiftY = useTransform(smoothPointerY, [0, 1], [-18, 18]);
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (shouldReduceMotion || !containerRef.current) return;
@@ -43,6 +57,24 @@ export function HeroSection() {
 
   const headlineLines = ['WE TURN', 'IMAGINATION', 'INTO INTELLIGENCE.'];
 
+  const pillars = [
+    {
+      code: '01 / Visual Craft',
+      color: 'text-[#06BBD9]',
+      text: 'Distinctive brand identities & editorial digital design.',
+    },
+    {
+      code: '02 / Full-Stack Systems',
+      color: 'text-[#087BFA]',
+      text: 'Scalable MERN applications & enterprise architecture.',
+    },
+    {
+      code: '03 / Applied AI',
+      color: 'text-[#06BBD9]',
+      text: 'Generative AI, RAG pipelines & agentic workflows.',
+    },
+  ];
+
   return (
     <section
       id="hero"
@@ -50,27 +82,48 @@ export function HeroSection() {
       onMouseMove={handleHeroMouseMove}
       className="relative flex min-h-screen items-center overflow-hidden bg-[#050505] pt-24 pb-16"
     >
+      {/* Interactive Three.js WebGL + 3D Spline Universe */}
+      <WebGLSplineUniverse scrollProgress={scrollProg} />
+
       {/* Subtle Perspective Depth Grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_35%,transparent_100%)]"
       />
+
       {/* Atmospheric Background Lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(8,123,250,0.18),rgba(6,187,217,0.06)_45%,transparent_75%)]"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/4 h-[520px] w-[520px] rounded-full bg-[#087BFA]/10 blur-[140px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#06BBD9]/10 blur-[130px]"
-      />
 
-      {/* Subtle Animated Particles */}
-      <CosmicParticles />
+      {/* 3D Scroll-Openable Portal Wings */}
+      {!shouldReduceMotion && (
+        <div
+          aria-hidden="true"
+          style={{ perspective: 1400 }}
+          className="pointer-events-none fixed inset-0 z-20 hidden overflow-hidden lg:flex"
+        >
+          <motion.div
+            style={{
+              x: leftGateX,
+              rotateY: leftGateRotateY,
+              opacity: gateOpacity,
+              transformOrigin: 'left center',
+            }}
+            className="h-full w-1/2 border-r border-[#087BFA]/20 bg-gradient-to-r from-[#050505]/70 via-[#080D1B]/35 to-transparent backdrop-blur-[2px]"
+          />
+          <motion.div
+            style={{
+              x: rightGateX,
+              rotateY: rightGateRotateY,
+              opacity: gateOpacity,
+              transformOrigin: 'right center',
+            }}
+            className="h-full w-1/2 border-l border-[#06BBD9]/20 bg-gradient-to-l from-[#050505]/70 via-[#080D1B]/35 to-transparent backdrop-blur-[2px]"
+          />
+        </div>
+      )}
 
       {/* Official Standalone Visarg Symbol in Hero Background with 3D Depth */}
       <motion.div
@@ -96,11 +149,9 @@ export function HeroSection() {
           }
           className="relative flex items-center justify-center will-change-transform"
         >
+          <div className="absolute h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(8,123,250,0.24)_0%,rgba(6,187,217,0.1)_45%,transparent_72%)] blur-2xl" />
           <div
-            className="absolute h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(8,123,250,0.24)_0%,rgba(6,187,217,0.1)_45%,transparent_72%)] blur-2xl"
-          />
-          <div
-            className="absolute h-[460px] w-[460px] rounded-full border border-[#06BBD9]/15"
+            className="absolute h-[460px] w-[460px] rounded-full border border-[#06BBD9]/20"
             style={{ transform: 'translateZ(-40px)' }}
           />
           <img
@@ -108,40 +159,44 @@ export function HeroSection() {
             alt=""
             draggable={false}
             style={{ transform: 'translateZ(35px)' }}
-            className="relative h-[420px] w-[420px] select-none object-contain opacity-35 drop-shadow-[0_0_45px_rgba(8,123,250,0.25)] xl:h-[500px] xl:w-[500px]"
+            className="relative h-[420px] w-[420px] select-none object-contain opacity-40 drop-shadow-[0_0_45px_rgba(8,123,250,0.28)] xl:h-[500px] xl:w-[500px]"
           />
         </motion.div>
       </motion.div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="relative z-30 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-4xl">
           {/* Eyebrow */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.03, borderColor: 'rgba(6,187,217,0.5)' }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#080D1B]/80 px-4 py-1.5 backdrop-blur-md"
+            className="mb-8 inline-flex cursor-default items-center gap-2.5 rounded-full border border-white/15 bg-[#080D1B]/75 px-4 py-1.5 backdrop-blur-xl transition-shadow hover:shadow-[0_0_24px_rgba(6,187,217,0.2)]"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#06BBD9]" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/80">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/85">
               Creative Design &amp; Intelligent Engineering Studio
             </span>
           </motion.div>
 
-          {/* Layered Staggered Headline */}
+          {/* Layered Staggered Headline with Hover Reaction */}
           <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[5.25rem]">
             {headlineLines.map((line, index) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span
                   initial={shouldReduceMotion ? false : { y: '105%', opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
+                  whileHover={shouldReduceMotion ? undefined : { x: 10 }}
                   transition={{
                     duration: 0.75,
                     delay: 0.1 + index * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`block ${
-                    index === 2 ? 'text-visarg-gradient' : 'text-white'
+                  className={`inline-block cursor-default transition-all duration-300 ${
+                    index === 2
+                      ? 'text-visarg-gradient hover:drop-shadow-[0_0_24px_rgba(6,187,217,0.35)]'
+                      : 'text-white hover:text-[#06BBD9]'
                   }`}
                 >
                   {line}
@@ -155,7 +210,7 @@ export function HeroSection() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg lg:text-xl"
+            className="mt-7 max-w-2xl text-base leading-relaxed text-[#A1A1AA] transition-colors duration-300 hover:text-white/90 sm:text-lg lg:text-xl"
           >
             Where visual craftsmanship meets intelligent engineering. We design
             identities, build digital experiences, and engineer intelligent solutions
@@ -169,7 +224,7 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
-            <MagneticButton href="#services" variant="primary">
+            <MagneticButton href="#about" variant="primary">
               <span>Explore Our Universe</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>
@@ -178,37 +233,27 @@ export function HeroSection() {
             </MagneticButton>
           </motion.div>
 
-          {/* Studio Pillars Strip */}
+          {/* Hover-Reactive 3D Studio Pillars Strip */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.72 }}
-            className="mt-16 grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-8 sm:grid-cols-3 sm:gap-8"
+            className="mt-16 grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-8 sm:grid-cols-3 sm:gap-6"
           >
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#06BBD9]">
-                01 / Visual Craft
-              </p>
-              <p className="mt-1.5 text-sm text-[#A1A1AA]">
-                Distinctive brand identities &amp; editorial digital design.
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#087BFA]">
-                02 / Full-Stack Systems
-              </p>
-              <p className="mt-1.5 text-sm text-[#A1A1AA]">
-                Scalable MERN applications &amp; enterprise architecture.
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#06BBD9]">
-                03 / Applied AI
-              </p>
-              <p className="mt-1.5 text-sm text-[#A1A1AA]">
-                Generative AI, RAG pipelines &amp; agentic workflows.
-              </p>
-            </div>
+            {pillars.map((pillar) => (
+              <Tilt3DCard
+                key={pillar.code}
+                maxTilt={6}
+                className="group rounded-2xl border border-white/[0.08] bg-[#080D1B]/50 p-4 backdrop-blur-md transition-colors hover:border-[#06BBD9]/45"
+              >
+                <p className={`font-mono text-[11px] uppercase tracking-[0.2em] ${pillar.color}`}>
+                  {pillar.code}
+                </p>
+                <p className="mt-1.5 text-sm text-[#A1A1AA] transition-colors group-hover:text-white">
+                  {pillar.text}
+                </p>
+              </Tilt3DCard>
+            ))}
           </motion.div>
         </div>
       </div>
@@ -216,13 +261,14 @@ export function HeroSection() {
       {/* Scroll Indicator */}
       <motion.a
         href="#about"
-        aria-label="Scroll to Studio Introduction"
+        aria-label="Scroll down to open the universe"
         initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
         transition={{ delay: 0.9, duration: 0.6 }}
-        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#A1A1AA] transition-colors hover:text-white sm:flex"
+        className="absolute bottom-7 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#A1A1AA] transition-colors hover:text-[#06BBD9] sm:flex"
       >
-        <span className="font-mono text-[10px]">Scroll</span>
+        <span className="font-mono text-[10px]">Scroll to Open</span>
         <motion.span
           animate={shouldReduceMotion ? undefined : { y: [0, 6, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}

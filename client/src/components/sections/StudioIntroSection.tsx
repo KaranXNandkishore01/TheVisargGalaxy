@@ -1,4 +1,5 @@
 import { Reveal } from '@/components/animations/Reveal';
+import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 
 const STUDIO_DIMENSIONS = [
   'Brand strategy',
@@ -32,16 +33,19 @@ export function StudioIntroSection() {
             </Reveal>
 
             <Reveal delay={0.12}>
-              <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#080D1B]/60 p-6 sm:p-8">
+              <Tilt3DCard
+                maxTilt={6}
+                className="group mt-10 rounded-2xl border border-white/[0.1] bg-[#080D1B]/65 p-6 backdrop-blur-xl transition-colors hover:border-[#06BBD9]/45 sm:p-8"
+              >
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#06BBD9]">
                   Etymology — विसर्गः (Visarga)
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] transition-colors group-hover:text-white/90">
                   Inspired by Sanskrit, <strong className="font-medium text-white">Visarg</strong>{' '}
                   signifies creation, release, and outward manifestation—turning internal
                   imagination into tangible, enduring form.
                 </p>
-              </div>
+              </Tilt3DCard>
             </Reveal>
           </div>
 
@@ -68,10 +72,12 @@ export function StudioIntroSection() {
                   {STUDIO_DIMENSIONS.map((dimension, index) => (
                     <li
                       key={dimension}
-                      className="flex items-center justify-between py-3.5 text-sm sm:text-base"
+                      className="group flex items-center justify-between rounded-lg px-2 py-3.5 text-sm transition-all duration-300 hover:translate-x-2 hover:bg-white/[0.03] sm:text-base"
                     >
-                      <span className="font-medium text-white">{dimension}</span>
-                      <span className="font-mono text-xs text-[#06BBD9]">
+                      <span className="font-medium text-white transition-colors group-hover:text-[#06BBD9]">
+                        {dimension}
+                      </span>
+                      <span className="font-mono text-xs text-[#06BBD9] transition-transform duration-300 group-hover:scale-110">
                         0{index + 1}
                       </span>
                     </li>
