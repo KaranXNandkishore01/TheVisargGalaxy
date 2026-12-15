@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Reveal } from '@/components/animations/Reveal';
+import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { PROCESS_STAGES } from '@/data/process';
@@ -20,9 +21,9 @@ export function ProcessSection() {
     <section
       id="process"
       ref={sectionRef}
-      className="relative border-t border-white/[0.06] bg-[#050505] py-24 sm:py-32"
+      className="relative border-t border-white/[0.06] bg-[#050505]/75 py-24 backdrop-blur-[2px] sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <SpatialBlock3D tiltIntensity={2} depthShift={10} className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <SectionHeader
             eyebrow="How We Work"
@@ -96,7 +97,7 @@ export function ProcessSection() {
             ))}
           </div>
         </div>
-      </div>
+      </SpatialBlock3D>
     </section>
   );
 }

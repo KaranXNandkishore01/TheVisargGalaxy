@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Reveal } from '@/components/animations/Reveal';
+import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { STUDIO_CONFIG } from '@/lib/env';
 import { submitProjectInquiry } from '@/services/inquiryApi';
@@ -102,7 +103,7 @@ export function ContactSection() {
       id="contact"
       className="relative border-t border-white/[0.06] bg-[#080D1B]/40 py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <SpatialBlock3D tiltIntensity={2} depthShift={12} className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5">
@@ -352,7 +353,7 @@ export function ContactSection() {
             </Reveal>
           </div>
         </div>
-      </div>
+      </SpatialBlock3D>
     </section>
   );
 }

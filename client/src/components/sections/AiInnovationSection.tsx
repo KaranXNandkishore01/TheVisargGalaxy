@@ -3,6 +3,7 @@ import { ArrowUpRight, Cpu } from 'lucide-react';
 import { useState } from 'react';
 import { MagneticButton } from '@/components/animations/MagneticButton';
 import { Reveal } from '@/components/animations/Reveal';
+import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 
@@ -59,7 +60,7 @@ export function AiInnovationSection() {
         className="pointer-events-none absolute right-0 top-0 h-[440px] w-[440px] rounded-full bg-[#06BBD9]/10 blur-[140px]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <SpatialBlock3D tiltIntensity={2.5} depthShift={14} className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <Reveal>
@@ -184,7 +185,7 @@ export function AiInnovationSection() {
             </Reveal>
           </div>
         </div>
-      </div>
+      </SpatialBlock3D>
     </section>
   );
 }

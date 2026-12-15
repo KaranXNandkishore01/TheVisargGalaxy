@@ -1,6 +1,7 @@
 import { ArrowUpRight, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
+import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { INSIGHT_ARTICLES } from '@/data/insights';
@@ -9,9 +10,9 @@ export function InsightsSection() {
   return (
     <section
       id="insights"
-      className="relative border-t border-white/[0.06] bg-[#050505] py-24 sm:py-32"
+      className="relative border-t border-white/[0.06] bg-[#050505]/75 py-24 backdrop-blur-[2px] sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <SpatialBlock3D tiltIntensity={2.5} depthShift={12} className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeader
@@ -79,7 +80,7 @@ export function InsightsSection() {
             </Reveal>
           ))}
         </div>
-      </div>
+      </SpatialBlock3D>
     </section>
   );
 }

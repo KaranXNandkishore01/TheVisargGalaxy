@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import { Reveal } from '@/components/animations/Reveal';
+import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 
@@ -38,7 +39,7 @@ export function PhilosophySection() {
         className="pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#087BFA]/10 blur-[140px]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <SpatialBlock3D tiltIntensity={2.5} depthShift={14} className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Reveal>
@@ -160,7 +161,7 @@ export function PhilosophySection() {
             </Reveal>
           </div>
         </div>
-      </div>
+      </SpatialBlock3D>
     </section>
   );
 }
