@@ -122,7 +122,7 @@ export function ContactSection() {
                     href={`mailto:${STUDIO_CONFIG.contactEmail}`}
                     className="mt-2 inline-block text-base font-medium text-[#06BBD9] transition-colors hover:text-white"
                   >
-                    {STUDIO_CONFIG.contactEmail}
+                    {STUDIO_CONFIG.displayEmail}
                   </a>
                 </div>
 

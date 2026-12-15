@@ -1,3 +1,4 @@
+import { useTheme } from '@/context/ThemeContext';
 import { STUDIO_CONFIG } from '@/lib/env';
 
 interface VisargLogoProps {
@@ -10,6 +11,7 @@ interface VisargLogoProps {
  * proportions, blue-to-cyan gradient symbol, and white wordmark.
  */
 export function VisargLogo({ variant = 'nav', className = '' }: VisargLogoProps) {
+  const { theme } = useTheme();
   const sizeClasses =
     variant === 'nav'
       ? 'h-11 w-11 sm:h-12 sm:w-12'
@@ -17,12 +19,16 @@ export function VisargLogo({ variant = 'nav', className = '' }: VisargLogoProps)
 
   return (
     <span
-      className={`inline-flex items-center justify-center shrink-0 p-1 ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center p-1 transition-all duration-300 ${
+        theme === 'light'
+          ? 'visarg-dark-preserve rounded-xl bg-[#050505] shadow-[0_4px_16px_rgba(8,123,250,0.22)]'
+          : ''
+      } ${className}`}
     >
       <img
         src={STUDIO_CONFIG.logoPath}
         alt="The Visarg Galaxy"
-        className={`${sizeClasses} object-contain select-none mix-blend-screen`}
+        className={`${sizeClasses} select-none object-contain mix-blend-screen`}
         draggable={false}
       />
     </span>

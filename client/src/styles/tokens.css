@@ -36,3 +36,17 @@
   /* Motion */
   --visarg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+[data-theme='light'] {
+  --visarg-bg-primary: #F4F7FC;
+  --visarg-bg-pure: #FFFFFF;
+  --visarg-bg-secondary: #E9EFF9;
+  --visarg-bg-elevated: rgba(255, 255, 255, 0.85);
+
+  --visarg-text-primary: #090D16;
+  --visarg-text-secondary: #475569;
+  --visarg-text-muted: #64748B;
+
+  --visarg-border-subtle: rgba(15, 23, 42, 0.1);
+  --visarg-border-hover: rgba(8, 123, 250, 0.4);
+}

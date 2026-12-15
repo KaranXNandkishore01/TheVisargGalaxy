@@ -48,7 +48,7 @@ export default function Legal({ mode }: LegalProps) {
                     href={`mailto:${STUDIO_CONFIG.contactEmail}`}
                     className="text-[#06BBD9] underline"
                   >
-                    {STUDIO_CONFIG.contactEmail}
+                    {STUDIO_CONFIG.displayEmail}
                   </a>
                   .
                 </p>

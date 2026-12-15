@@ -10,29 +10,29 @@ export interface TeamMemberItem {
 export const DEFAULT_TEAM_MEMBERS: TeamMemberItem[] = [
   {
     id: 'team-founder',
-    name: 'Founder Name (Update in Dashboard)',
+    name: 'Karan Prajapati',
     designation: 'Founder & CEO',
     thought:
-      'Add your personal vision and leadership thought here from the Management Dashboard.',
-    photoUrl: '',
-    isPlaceholder: true,
+      'At The Visarg Galaxy, we believe technology is most powerful when it carries human imagination at its core. Our vision is to unite visual craftsmanship, full-stack engineering, and applied AI so bold ideas become meaningful, scalable realities.',
+    photoUrl: '/assets/ceo-karan.jpg',
+    isPlaceholder: false,
   },
   {
     id: 'team-sketch-artist',
-    name: 'Sketch Artist Name (Update in Dashboard)',
+    name: 'Palak Prajapati',
     designation: 'Sketch Artist',
     thought:
-      'Add your creative philosophy and visual storytelling thought here from the Management Dashboard.',
-    photoUrl: '',
-    isPlaceholder: true,
+      'Every iconic brand and digital universe begins with a single line on paper. Through sketching and visual exploration, we capture raw emotion, proportion, and character before a single pixel or line of code is written.',
+    photoUrl: '/assets/sketch-palak.png',
+    isPlaceholder: false,
   },
   {
     id: 'team-core-head',
-    name: 'Core Team Head Name (Update in Dashboard)',
+    name: 'Rohit Lovevanshi',
     designation: 'Core Team Head',
     thought:
-      'Add your engineering and execution thought here from the Management Dashboard.',
-    photoUrl: '',
-    isPlaceholder: true,
+      'Great vision demands disciplined execution. My focus is keeping our engineering, design, and delivery teams aligned—turning complex challenges into clean, dependable systems built to perform in the real world.',
+    photoUrl: '/assets/core-rohit.png',
+    isPlaceholder: false,
   },
 ];

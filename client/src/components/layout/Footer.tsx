@@ -147,7 +147,7 @@ export function Footer() {
                   href={`mailto:${STUDIO_CONFIG.contactEmail}`}
                   className="break-all transition-colors hover:text-[#06BBD9]"
                 >
-                  {STUDIO_CONFIG.contactEmail}
+                  {STUDIO_CONFIG.displayEmail}
                 </a>
               </li>
               <li>

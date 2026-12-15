@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { useTheme } from '@/context/ThemeContext';
 import { useDeviceProfile } from '@/hooks/useDeviceProfile';
 
 interface WebGLSplineUniverseProps {
@@ -16,6 +17,7 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef(scrollProgress);
   const { webglQuality, pixelRatioCap, isTouch } = useDeviceProfile();
+  const { theme } = useTheme();
 
   scrollRef.current = scrollProgress;
 
@@ -43,7 +45,8 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050505, 0.045);
+    const isLight = theme === 'light';
+    scene.fog = new THREE.FogExp2(isLight ? 0xf4f7fc : 0x050505, 0.045);
 
     const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 100);
     camera.position.set(0, 0, 12);
@@ -122,7 +125,7 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
 
     const colorBlue = new THREE.Color(0x087bfa);
     const colorCyan = new THREE.Color(0x06bbd9);
-    const colorWhite = new THREE.Color(0xffffff);
+    const colorWhite = new THREE.Color(isLight ? 0x0f172a : 0xffffff);
 
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 26;
@@ -144,8 +147,8 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
       size: 0.065,
       vertexColors: true,
       transparent: true,
-      opacity: 0.78,
-      blending: THREE.AdditiveBlending,
+      opacity: isLight ? 0.52 : 0.78,
+      blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
       depthWrite: false,
     });
 
@@ -226,7 +229,7 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
         container.removeChild(renderer.domElement);
       }
     };
-  }, [webglQuality, pixelRatioCap, isTouch]);
+  }, [webglQuality, pixelRatioCap, isTouch, theme]);
 
   if (webglQuality === 'off') return null;
 

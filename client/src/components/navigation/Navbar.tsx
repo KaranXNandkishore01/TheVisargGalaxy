@@ -1,9 +1,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, LayoutDashboard } from 'lucide-react';
+import { ArrowUpRight, LayoutDashboard, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { VisargLogo } from '@/components/common/VisargLogo';
 import { MagneticButton } from '@/components/animations/MagneticButton';
+import { useTheme } from '@/context/ThemeContext';
 import { AUTH_CHANGE_EVENT, getAdminToken } from '@/services/managementApi';
 
 interface NavItem {
@@ -30,6 +31,7 @@ export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const syncAuth = () => setIsManagementLoggedIn(Boolean(getAdminToken()));
@@ -147,6 +149,19 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white backdrop-blur-md transition-all duration-300 hover:border-[#06BBD9]/60 hover:text-[#06BBD9]"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4 text-[#06BBD9]" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4 text-[#087BFA]" aria-hidden="true" />
+              )}
+            </button>
             {isManagementLoggedIn && (
               <MagneticButton
                 to="/management"
@@ -164,47 +179,62 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Toggle (High-Visibility Animated Morphing Glass Button) */}
-        <motion.button
-          type="button"
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className={`relative z-50 inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border backdrop-blur-xl transition-all duration-300 md:hidden ${
-            mobileOpen
-              ? 'border-[#06BBD9] bg-[#087BFA]/30 shadow-[0_0_24px_rgba(6,187,217,0.45)]'
-              : 'border-[#06BBD9]/45 bg-[#080D1B]/85 shadow-[0_0_18px_rgba(8,123,250,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] hover:border-[#06BBD9] hover:bg-[#087BFA]/20'
-          }`}
-        >
-          <motion.span
-            aria-hidden="true"
-            animate={
+        {/* Mobile Controls: Theme Toggle + Morphing Menu Button */}
+        <div className="flex items-center gap-2.5 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white backdrop-blur-xl transition-all hover:border-[#06BBD9]/60"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-[#06BBD9]" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4 text-[#087BFA]" aria-hidden="true" />
+            )}
+          </button>
+
+          <motion.button
+            type="button"
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className={`relative z-50 inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border backdrop-blur-xl transition-all duration-300 ${
               mobileOpen
-                ? { rotate: 45, y: 7, backgroundColor: '#FFFFFF' }
-                : { rotate: 0, y: 0, backgroundColor: '#FFFFFF' }
-            }
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="block h-[2.5px] w-5 rounded-full"
-          />
-          <motion.span
-            aria-hidden="true"
-            animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
-            transition={{ duration: 0.2 }}
-            className="block h-[2.5px] w-4 rounded-full bg-[#06BBD9]"
-          />
-          <motion.span
-            aria-hidden="true"
-            animate={
-              mobileOpen
-                ? { rotate: -45, y: -7, backgroundColor: '#FFFFFF' }
-                : { rotate: 0, y: 0, backgroundColor: '#FFFFFF' }
-            }
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="block h-[2.5px] w-5 rounded-full"
-          />
-        </motion.button>
+                ? 'border-[#06BBD9] bg-[#087BFA]/30 shadow-[0_0_24px_rgba(6,187,217,0.45)]'
+                : 'border-[#06BBD9]/45 bg-[#080D1B]/85 shadow-[0_0_18px_rgba(8,123,250,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] hover:border-[#06BBD9] hover:bg-[#087BFA]/20'
+            }`}
+          >
+            <motion.span
+              aria-hidden="true"
+              animate={
+                mobileOpen
+                  ? { rotate: 45, y: 7, backgroundColor: theme === 'light' ? '#090D16' : '#FFFFFF' }
+                  : { rotate: 0, y: 0, backgroundColor: theme === 'light' ? '#090D16' : '#FFFFFF' }
+              }
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="block h-[2.5px] w-5 rounded-full"
+            />
+            <motion.span
+              aria-hidden="true"
+              animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+              transition={{ duration: 0.2 }}
+              className="block h-[2.5px] w-4 rounded-full bg-[#06BBD9]"
+            />
+            <motion.span
+              aria-hidden="true"
+              animate={
+                mobileOpen
+                  ? { rotate: -45, y: -7, backgroundColor: theme === 'light' ? '#090D16' : '#FFFFFF' }
+                  : { rotate: 0, y: 0, backgroundColor: theme === 'light' ? '#090D16' : '#FFFFFF' }
+              }
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="block h-[2.5px] w-5 rounded-full"
+            />
+          </motion.button>
+        </div>
       </nav>
     </header>
 
