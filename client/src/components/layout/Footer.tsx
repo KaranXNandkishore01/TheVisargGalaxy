@@ -4,6 +4,39 @@ import { VisargLogo } from '@/components/common/VisargLogo';
 import { SERVICE_PILLARS } from '@/data/services';
 import { STUDIO_CONFIG } from '@/lib/env';
 
+const SOCIAL_LINKS = [
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/the.visarg',
+    icon: '/assets/instagram.png',
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/107143200/',
+    icon: '/assets/Linkedin.png',
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61590443943198&sk=directory_intro',
+    icon: '/assets/Facebook.png',
+  },
+  {
+    name: 'WhatsApp Channel',
+    href: 'https://www.whatsapp.com/channel/0029Vb7X22B0lwgt6Isch93q',
+    icon: '/assets/whatsapp.png',
+  },
+  {
+    name: 'Behance',
+    href: 'https://www.behance.net/karanprajapati50',
+    icon: '/assets/behance.png',
+  },
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/@dayafterdesk',
+    icon: '/assets/Youtube.png',
+  },
+] as const;
+
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -122,10 +155,32 @@ export function Footer() {
                   Project Inquiry
                 </Link>
               </li>
-              <li className="pt-2 text-xs text-white/45">
-                Social channels configurable via studio environment settings.
-              </li>
             </ul>
+            <div className="mt-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
+                Follow Us
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`The Visarg Galaxy on ${social.name}`}
+                    title={social.name}
+                    className="group inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#06BBD9]/60 hover:bg-white/[0.1] hover:shadow-[0_6px_20px_rgba(6,187,217,0.28)]"
+                  >
+                    <img
+                      src={social.icon}
+                      alt={social.name}
+                      loading="lazy"
+                      className="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
