@@ -1,4 +1,5 @@
 import { Reveal } from '@/components/animations/Reveal';
+import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 
 const STUDIO_DIMENSIONS = [
@@ -13,9 +14,9 @@ export function StudioIntroSection() {
   return (
     <section
       id="about"
-      className="relative border-t border-white/[0.06] bg-[#050505] py-24 sm:py-32"
+      className="relative border-t border-white/[0.06] bg-[#050505]/75 py-24 backdrop-blur-[2px] sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <SpatialBlock3D className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Oversized Editorial Heading */}
           <div className="lg:col-span-6">
@@ -87,7 +88,7 @@ export function StudioIntroSection() {
             </Reveal>
           </div>
         </div>
-      </div>
+      </SpatialBlock3D>
     </section>
   );
 }

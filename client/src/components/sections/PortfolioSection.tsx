@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { ProjectVisual } from '@/components/common/ProjectVisual';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { Reveal } from '@/components/animations/Reveal';
+import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 import { PROJECTS } from '@/data/projects';
 import type { ProjectCategory } from '@/types';
@@ -29,9 +30,9 @@ export function PortfolioSection() {
   return (
     <section
       id="work"
-      className="relative border-t border-white/[0.06] bg-[#050505] py-24 sm:py-32"
+      className="relative border-t border-white/[0.06] bg-[#050505]/75 py-24 backdrop-blur-[2px] sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <SpatialBlock3D tiltIntensity={2.5} depthShift={12} className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeader
@@ -157,7 +158,7 @@ export function PortfolioSection() {
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
-      </div>
+      </SpatialBlock3D>
     </section>
   );
 }

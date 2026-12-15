@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
+import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { SERVICE_PILLARS } from '@/data/services';
 import type { ServicePillar } from '@/types';
@@ -95,7 +96,7 @@ export function ServicesSection() {
         </div>
 
         {/* Numbered Editorial Service Rows */}
-        <div className="mt-16 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <SpatialBlock3D tiltIntensity={2.5} depthShift={12} className="mt-16 divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {SERVICE_PILLARS.map((pillar) => {
             const isExpanded = activeId === pillar.id;
             return (
@@ -160,7 +161,7 @@ export function ServicesSection() {
               </div>
             );
           })}
-        </div>
+        </SpatialBlock3D>
       </div>
     </section>
   );
