@@ -4,6 +4,7 @@ import { Reveal } from '@/components/animations/Reveal';
 import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
+import { ProjectStatusBar } from '@/components/sections/ProjectStatusBar';
 import { PROCESS_STAGES } from '@/data/process';
 
 export function ProcessSection() {
@@ -97,6 +98,8 @@ export function ProcessSection() {
             ))}
           </div>
         </div>
+
+        <ProjectStatusBar embedded />
       </SpatialBlock3D>
     </section>
   );

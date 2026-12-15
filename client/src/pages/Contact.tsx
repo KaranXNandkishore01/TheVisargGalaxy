@@ -11,9 +11,9 @@ export default function Contact() {
 
   return (
     <div className="pt-24">
-      <ProjectStatusBar />
-      <OrderSection />
       <ContactSection />
+      <OrderSection />
+      <ProjectStatusBar />
     </div>
   );
 }

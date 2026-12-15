@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
 import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { SectionHeader } from '@/components/common/SectionHeader';
+import { OrderSection } from '@/components/sections/OrderSection';
 import { SERVICE_PILLARS } from '@/data/services';
 import { STUDIO_CONFIG } from '@/lib/env';
 import type { ServicePillar } from '@/types';
@@ -194,6 +195,8 @@ export function ServicesSection() {
             );
           })}
         </SpatialBlock3D>
+
+        <OrderSection embedded />
       </div>
     </section>
   );

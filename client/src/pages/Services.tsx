@@ -28,7 +28,7 @@ export default function Services() {
             deliver cohesive solutions built for longevity.
           </p>
           <div className="mt-8">
-            <MagneticButton to="/contact" variant="primary">
+            <MagneticButton to="/contact#contact" variant="primary">
               <span>Start a Conversation</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>

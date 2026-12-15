@@ -63,7 +63,11 @@ const orderFormSchema = z.object({
 
 type OrderSchemaType = z.infer<typeof orderFormSchema>;
 
-export function OrderSection() {
+interface OrderSectionProps {
+  embedded?: boolean;
+}
+
+export function OrderSection({ embedded = false }: OrderSectionProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [createdOrder, setCreatedOrder] = useState<OrderCreatedResponse | null>(null);
   const [copied, setCopied] = useState(false);
@@ -125,13 +129,8 @@ export function OrderSection() {
   const inputCls =
     'mt-2 w-full rounded-xl border border-white/12 bg-[#050505]/90 px-4 py-3 text-sm text-white placeholder-white/30 transition-colors focus:border-[#06BBD9] focus:outline-none focus:ring-1 focus:ring-[#06BBD9]';
 
-  return (
-    <section
-      id="order"
-      className="relative border-t border-white/[0.06] bg-[#080D1B]/45 py-24 backdrop-blur-[2px] sm:py-32"
-    >
-      <SpatialBlock3D tiltIntensity={2} depthShift={10} className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-12">
+  const content = (
+    <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
               <SectionHeader
@@ -373,6 +372,23 @@ export function OrderSection() {
             </Reveal>
           </div>
         </div>
+  );
+
+  if (embedded) {
+    return (
+      <div id="order" className="mt-20 border-t border-white/[0.08] pt-16">
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <section
+      id="order"
+      className="relative border-t border-white/[0.06] bg-[#080D1B]/45 py-24 backdrop-blur-[2px] sm:py-32"
+    >
+      <SpatialBlock3D tiltIntensity={2} depthShift={10} className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        {content}
       </SpatialBlock3D>
     </section>
   );

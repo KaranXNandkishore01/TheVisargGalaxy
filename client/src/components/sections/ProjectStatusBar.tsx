@@ -20,7 +20,11 @@ function getStepIndex(status: ProjectOrderStatus): number {
   return idx === -1 ? 1 : idx;
 }
 
-export function ProjectStatusBar() {
+interface ProjectStatusBarProps {
+  embedded?: boolean;
+}
+
+export function ProjectStatusBar({ embedded = false }: ProjectStatusBarProps) {
   const [queryId, setQueryId] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,14 +53,9 @@ export function ProjectStatusBar() {
 
   const activeIndex = result ? getStepIndex(result.status) : -1;
 
-  return (
-    <section
-      id="project-status"
-      className="relative border-t border-white/[0.06] bg-[#050505]/80 py-16 backdrop-blur-[2px] sm:py-20"
-    >
-      <SpatialBlock3D tiltIntensity={2} depthShift={10} className="mx-auto max-w-5xl px-5 sm:px-8">
-        <Reveal>
-          <div className="rounded-3xl border border-white/[0.12] bg-[#080D1B]/75 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl sm:p-10">
+  const card = (
+    <Reveal>
+      <div className="rounded-3xl border border-white/[0.12] bg-[#080D1B]/75 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl sm:p-10">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#06BBD9]">
@@ -181,6 +180,23 @@ export function ProjectStatusBar() {
             )}
           </div>
         </Reveal>
+  );
+
+  if (embedded) {
+    return (
+      <div id="project-status" className="mt-16 border-t border-white/[0.08] pt-14">
+        {card}
+      </div>
+    );
+  }
+
+  return (
+    <section
+      id="project-status"
+      className="relative border-t border-white/[0.06] bg-[#050505]/80 py-16 backdrop-blur-[2px] sm:py-20"
+    >
+      <SpatialBlock3D tiltIntensity={2} depthShift={10} className="mx-auto max-w-5xl px-5 sm:px-8">
+        {card}
       </SpatialBlock3D>
     </section>
   );
