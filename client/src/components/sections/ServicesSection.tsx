@@ -1,11 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
 import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { SERVICE_PILLARS } from '@/data/services';
+import { STUDIO_CONFIG } from '@/lib/env';
 import type { ServicePillar } from '@/types';
 
 function ServiceVisual({ type }: { type: ServicePillar['visualType'] }) {
@@ -68,7 +69,31 @@ function ServiceVisual({ type }: { type: ServicePillar['visualType'] }) {
 
 export function ServicesSection() {
   const [activeId, setActiveId] = useState<string>(SERVICE_PILLARS[0].id);
+  const [liveServices, setLiveServices] = useState<ServicePillar[]>([]);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    fetch(`${STUDIO_CONFIG.apiBaseUrl}/content/services`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { data?: Array<Record<string, unknown>> } | null) => {
+        if (!body?.data?.length) return;
+        const mapped: ServicePillar[] = body.data.map((item) => ({
+          number: String(item.number),
+          id: String(item.slug || item._id),
+          title: String(item.title),
+          description: String(item.description),
+          offerBadge: String(item.offerBadge || ''),
+          pricingNote: String(item.pricingNote || ''),
+          capabilities: (item.capabilities as string[]) || [],
+          accentColor: '#06BBD9',
+          visualType: (item.visualType as ServicePillar['visualType']) || 'engineering',
+        }));
+        setLiveServices(mapped);
+      })
+      .catch(() => {});
+  }, []);
+
+  const pillars = [...SERVICE_PILLARS, ...liveServices];
 
   return (
     <section
@@ -97,7 +122,7 @@ export function ServicesSection() {
 
         {/* Numbered Editorial Service Rows */}
         <SpatialBlock3D tiltIntensity={2.5} depthShift={12} className="mt-16 divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {SERVICE_PILLARS.map((pillar) => {
+          {pillars.map((pillar) => {
             const isExpanded = activeId === pillar.id;
             return (
               <div
@@ -124,9 +149,16 @@ export function ServicesSection() {
 
                   {/* Title & Description */}
                   <div className="lg:col-span-5">
-                    <h3 className="font-display text-2xl font-semibold text-white transition-colors group-hover:text-[#06BBD9] sm:text-3xl">
-                      {pillar.title}
-                    </h3>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="font-display text-2xl font-semibold text-white transition-colors group-hover:text-[#06BBD9] sm:text-3xl">
+                        {pillar.title}
+                      </h3>
+                      {pillar.offerBadge && (
+                        <span className="rounded-full border border-[#06BBD9]/40 bg-[#06BBD9]/15 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#06BBD9]">
+                          {pillar.offerBadge}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
                       {pillar.description}
                     </p>

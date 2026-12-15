@@ -78,3 +78,37 @@ test('POST /api/inquiries returns 400 on invalid input', async () => {
     server.close();
   }
 });
+
+test('POST /api/auth/login authenticates valid management credentials and /api/admin/orders requires token', async () => {
+  const app = createApp();
+  const server = app.listen(0);
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+
+  try {
+    const unauth = await fetch(`http://127.0.0.1:${address.port}/api/admin/orders`);
+    assert.equal(unauth.status, 401);
+
+    const badLogin = await fetch(`http://127.0.0.1:${address.port}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: 'wrong', password: 'wrong' }),
+    });
+    assert.equal(badLogin.status, 401);
+
+    const goodLogin = await fetch(`http://127.0.0.1:${address.port}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: 'tvg@mngt_admin', password: '$$Karan2917$$' }),
+    });
+    assert.equal(goodLogin.status, 200);
+    const loginBody = (await goodLogin.json()) as {
+      success: boolean;
+      data: { token: string; userId: string };
+    };
+    assert.equal(loginBody.success, true);
+    assert.ok(loginBody.data.token.length > 20);
+  } finally {
+    server.close();
+  }
+});

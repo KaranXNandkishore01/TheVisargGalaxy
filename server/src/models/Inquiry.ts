@@ -13,7 +13,8 @@ export interface IInquiry extends Document {
   budget: (typeof BUDGET_OPTIONS)[number];
   timeline: (typeof TIMELINE_OPTIONS)[number];
   description: string;
-  status: 'new' | 'reviewed' | 'archived';
+  status: 'new' | 'reviewed' | 'in_progress' | 'completed' | 'archived';
+  adminNotes: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -64,8 +65,14 @@ const inquirySchema = new Schema<IInquiry>(
     },
     status: {
       type: String,
-      enum: ['new', 'reviewed', 'archived'],
+      enum: ['new', 'reviewed', 'in_progress', 'completed', 'archived'],
       default: 'new',
+    },
+    adminNotes: {
+      type: String,
+      trim: true,
+      maxlength: 2000,
+      default: '',
     },
   },
   {

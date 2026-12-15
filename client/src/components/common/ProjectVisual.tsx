@@ -19,7 +19,15 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
         backgroundImage: `radial-gradient(circle at 80% 20%, ${primary}28, transparent 58%), radial-gradient(circle at 15% 85%, ${secondary}22, transparent 55%)`,
       }}
     >
-      <svg
+      {project.imageUrl ? (
+        <img
+          src={project.imageUrl}
+          alt={project.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+      ) : (
+        <svg
         viewBox="0 0 600 400"
         fill="none"
         className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105"
@@ -68,6 +76,7 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
           </>
         )}
       </svg>
+      )}
 
       {project.isDemo && (
         <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-[#050505]/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#06BBD9] backdrop-blur-md">

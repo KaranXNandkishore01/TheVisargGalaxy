@@ -22,3 +22,14 @@ export const generalRateLimiter = rateLimit({
     message: 'Too many requests. Please slow down.',
   },
 });
+
+export const authRateLimiter = rateLimit({
+  windowMs: 15 * 60_000,
+  max: 15,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many login attempts. Please wait 15 minutes and try again.',
+  },
+});

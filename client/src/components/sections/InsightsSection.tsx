@@ -1,12 +1,41 @@
 import { ArrowUpRight, Clock } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/animations/Reveal';
 import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { INSIGHT_ARTICLES } from '@/data/insights';
+import { STUDIO_CONFIG } from '@/lib/env';
+import type { InsightArticle, InsightCategory } from '@/types';
 
 export function InsightsSection() {
+  const [liveBlogs, setLiveBlogs] = useState<InsightArticle[]>([]);
+
+  useEffect(() => {
+    fetch(`${STUDIO_CONFIG.apiBaseUrl}/content/blogs`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { data?: Array<Record<string, unknown>> } | null) => {
+        if (!body?.data?.length) return;
+        const mapped: InsightArticle[] = body.data.map((item) => ({
+          id: String(item._id || item.slug),
+          slug: String(item.slug),
+          title: String(item.title),
+          category: item.category as InsightCategory,
+          publishedAt: 'Published',
+          readingTime: String(item.readingTime || '5 min read'),
+          excerpt: String(item.excerpt),
+          isDemo: false,
+          authorNote: String(item.authorNote || 'The Visarg Galaxy Studio'),
+          content: (item.content as string[]) || [],
+          visualAccent: '#06BBD9',
+        }));
+        setLiveBlogs(mapped);
+      })
+      .catch(() => {});
+  }, []);
+
+  const articles = [...liveBlogs, ...INSIGHT_ARTICLES];
   return (
     <section
       id="insights"
@@ -33,7 +62,7 @@ export function InsightsSection() {
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {INSIGHT_ARTICLES.map((article, index) => (
+          {articles.map((article, index) => (
             <Reveal key={article.id} delay={index * 0.06}>
               <Tilt3DCard
                 maxTilt={6}

@@ -17,6 +17,7 @@ export interface ProjectItem {
   approach: string;
   architecture: string[];
   deliverables: string[];
+  imageUrl?: string;
   visualTheme: {
     primary: string;
     secondary: string;
@@ -31,6 +32,8 @@ export interface ServicePillar {
   title: string;
   description: string;
   capabilities: string[];
+  offerBadge?: string;
+  pricingNote?: string;
   accentColor: string;
   visualType: 'brand' | 'ux' | 'engineering' | 'ai';
 }

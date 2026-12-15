@@ -11,6 +11,8 @@ const Insights = lazy(() => import('@/pages/Insights'));
 const ArticleDetails = lazy(() => import('@/pages/ArticleDetails'));
 const Contact = lazy(() => import('@/pages/Contact'));
 const Legal = lazy(() => import('@/pages/Legal'));
+const AdminLogin = lazy(() => import('@/pages/AdminLogin'));
+const AdminDashboard = lazy(() => import('@/pages/AdminDashboard'));
 
 function PageFallback() {
   return (
@@ -36,6 +38,8 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Legal mode="privacy" />} />
             <Route path="/terms" element={<Legal mode="terms" />} />
+            <Route path="/login" element={<AdminLogin />} />
+            <Route path="/management" element={<AdminDashboard />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>

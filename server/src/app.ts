@@ -5,7 +5,10 @@ import { isDatabaseConnected } from './config/database.js';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware.js';
 import { generalRateLimiter } from './middleware/rateLimit.middleware.js';
+import authRoutes from './routes/auth.routes.js';
+import contentRoutes from './routes/content.routes.js';
 import inquiryRoutes from './routes/inquiry.routes.js';
+import managementRoutes from './routes/management.routes.js';
 
 export function createApp() {
   const app = express();
@@ -28,12 +31,11 @@ export function createApp() {
         }
         callback(new Error('Not allowed by CORS'));
       },
-      methods: ['GET', 'POST', 'OPTIONS'],
-      allowedHeaders: ['Content-Type'],
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
     })
   );
 
-  app.use(express.json({ limit: '16kb' }));
   app.use(generalRateLimiter);
 
   app.get('/api/health', (_req, res) => {
@@ -46,7 +48,10 @@ export function createApp() {
     });
   });
 
-  app.use('/api/inquiries', inquiryRoutes);
+  app.use('/api/inquiries', express.json({ limit: '16kb' }), inquiryRoutes);
+  app.use('/api/auth', express.json({ limit: '8kb' }), authRoutes);
+  app.use('/api/content', contentRoutes);
+  app.use('/api/admin', express.json({ limit: '4mb' }), managementRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

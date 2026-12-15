@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ProjectVisual } from '@/components/common/ProjectVisual';
 import { SectionHeader } from '@/components/common/SectionHeader';
@@ -8,7 +8,8 @@ import { Reveal } from '@/components/animations/Reveal';
 import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
 import { PROJECTS } from '@/data/projects';
-import type { ProjectCategory } from '@/types';
+import { STUDIO_CONFIG } from '@/lib/env';
+import type { ProjectCategory, ProjectItem } from '@/types';
 
 const CATEGORIES: Array<'All' | ProjectCategory> = [
   'All',
@@ -20,12 +21,42 @@ const CATEGORIES: Array<'All' | ProjectCategory> = [
 
 export function PortfolioSection() {
   const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
+  const [liveProjects, setLiveProjects] = useState<ProjectItem[]>([]);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    fetch(`${STUDIO_CONFIG.apiBaseUrl}/content/projects`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { data?: Array<Record<string, unknown>> } | null) => {
+        if (!body?.data?.length) return;
+        const mapped: ProjectItem[] = body.data.map((item) => ({
+          id: String(item._id || item.slug),
+          slug: String(item.slug),
+          title: String(item.title),
+          category: item.category as ProjectCategory,
+          isDemo: false,
+          year: 'Live',
+          shortDescription: String(item.shortDescription),
+          overview: String(item.overview),
+          challenge: String(item.challenge || ''),
+          approach: String(item.approach || ''),
+          imageUrl: String(item.imageUrl || ''),
+          architecture: (item.architecture as string[]) || [],
+          deliverables: (item.deliverables as string[]) || [],
+          visualTheme: { primary: '#087BFA', secondary: '#06BBD9', pattern: 'orbital' },
+          aspect: (item.aspect as ProjectItem['aspect']) || 'wide',
+        }));
+        setLiveProjects(mapped);
+      })
+      .catch(() => {});
+  }, []);
+
+  const allProjects = [...liveProjects, ...PROJECTS];
 
   const filteredProjects =
     selectedCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === selectedCategory);
+      ? allProjects
+      : allProjects.filter((project) => project.category === selectedCategory);
 
   return (
     <section

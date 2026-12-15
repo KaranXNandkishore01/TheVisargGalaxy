@@ -16,6 +16,9 @@ const envSchema = z.object({
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(900_000),
   RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().positive().default(20),
+  ADMIN_USER_ID: z.string().default('tvg@mngt_admin'),
+  ADMIN_PASSWORD: z.string().default('$$Karan2917$$'),
+  JWT_SECRET: z.string().default('visarg-galaxy-dev-secret-change-me'),
 });
 
 const parsed = envSchema.safeParse(process.env);
