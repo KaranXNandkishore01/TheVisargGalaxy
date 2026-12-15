@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { inquirySchema } from '../schemas/inquiry.schema.js';
+import { createApp } from '../app.js';
+
+test('inquirySchema accepts a valid project inquiry payload', () => {
+  const result = inquirySchema.safeParse({
+    fullName: 'Aarav Sharma',
+    email: 'aarav@example.com',
+    company: 'Orbit Labs',
+    serviceRequired: 'Generative AI & Agentic Solutions',
+    budget: '$15,000 – $35,000',
+    timeline: '1–2 Months',
+    description:
+      'We are looking to build an AI-assisted internal knowledge platform with a modern web interface.',
+    website: '',
+  });
+
+  assert.equal(result.success, true);
+});
+
+test('inquirySchema rejects short descriptions and honeypot spam', () => {
+  const shortDesc = inquirySchema.safeParse({
+    fullName: 'Aarav',
+    email: 'aarav@example.com',
+    serviceRequired: 'Brand Identity & Visual Design',
+    budget: '$5,000 – $15,000',
+    timeline: '1–2 Months',
+    description: 'Too short',
+  });
+  assert.equal(shortDesc.success, false);
+
+  const spam = inquirySchema.safeParse({
+    fullName: 'Bot User',
+    email: 'bot@example.com',
+    serviceRequired: 'Brand Identity & Visual Design',
+    budget: '$5,000 – $15,000',
+    timeline: '1–2 Months',
+    description: 'This is a valid length description for a spam test payload.',
+    website: 'https://spam.example.com',
+  });
+  assert.equal(spam.success, false);
+});
+
+test('GET /api/health returns 200 operational status', async () => {
+  const app = createApp();
+  const server = app.listen(0);
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+
+  try {
+    const res = await fetch(`http://127.0.0.1:${address.port}/api/health`);
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as { success: boolean; service: string };
+    assert.equal(body.success, true);
+    assert.equal(body.service, 'The Visarg Galaxy API');
+  } finally {
+    server.close();
+  }
+});
+
+test('POST /api/inquiries returns 400 on invalid input', async () => {
+  const app = createApp();
+  const server = app.listen(0);
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+
+  try {
+    const res = await fetch(`http://127.0.0.1:${address.port}/api/inquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fullName: 'A' }),
+    });
+    assert.equal(res.status, 400);
+    const body = (await res.json()) as { success: boolean };
+    assert.equal(body.success, false);
+  } finally {
+    server.close();
+  }
+});

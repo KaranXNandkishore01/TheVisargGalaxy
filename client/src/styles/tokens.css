@@ -1,0 +1,38 @@
+:root {
+  /* Core Surfaces */
+  --visarg-bg-primary: #050505;
+  --visarg-bg-pure: #000000;
+  --visarg-bg-secondary: #080D1B;
+  --visarg-bg-elevated: rgba(12, 18, 34, 0.72);
+
+  /* Brand Accents (derived from official Visarg Galaxy logo) */
+  --visarg-accent-blue: #087BFA;
+  --visarg-accent-cyan: #06BBD9;
+  --visarg-accent-violet: #6366F1;
+
+  /* Typography */
+  --visarg-text-primary: #FFFFFF;
+  --visarg-text-secondary: #A1A1AA;
+  --visarg-text-muted: #71717A;
+
+  /* Borders & Hairlines */
+  --visarg-border-subtle: rgba(255, 255, 255, 0.08);
+  --visarg-border-hover: rgba(6, 187, 217, 0.35);
+
+  /* Gradients */
+  --visarg-gradient-brand: linear-gradient(135deg, #087BFA 0%, #06BBD9 100%);
+  --visarg-gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(8, 123, 250, 0.16) 0%,
+    rgba(6, 187, 217, 0.08) 100%
+  );
+  --visarg-gradient-radial: radial-gradient(
+    circle at 50% 0%,
+    rgba(8, 123, 250, 0.14),
+    rgba(6, 187, 217, 0.04) 45%,
+    transparent 72%
+  );
+
+  /* Motion */
+  --visarg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
