@@ -1,31 +1,24 @@
 import {
   motion,
   useMotionValue,
-  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { MagneticButton } from '@/components/animations/MagneticButton';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
-import { WebGLSplineUniverse } from '@/components/animations/WebGLSplineUniverse';
 import { STUDIO_CONFIG } from '@/lib/env';
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const [scrollProg, setScrollProg] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
-  });
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    setScrollProg(latest);
   });
 
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 90]);
@@ -80,11 +73,8 @@ export function HeroSection() {
       id="hero"
       ref={containerRef}
       onMouseMove={handleHeroMouseMove}
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#050505] pt-24 pb-16"
+      className="relative flex min-h-screen items-center overflow-hidden bg-transparent pt-24 pb-16"
     >
-      {/* Interactive Three.js WebGL + 3D Spline Universe */}
-      <WebGLSplineUniverse scrollProgress={scrollProg} />
-
       {/* Subtle Perspective Depth Grid */}
       <div
         aria-hidden="true"
