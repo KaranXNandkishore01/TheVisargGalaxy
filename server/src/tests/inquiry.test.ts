@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inquirySchema } from '../schemas/inquiry.schema.js';
+import { buildBaseOrderId, createOrderSchema } from '../schemas/order.schema.js';
 import { createApp } from '../app.js';
 
 test('inquirySchema accepts a valid project inquiry payload', () => {
@@ -9,7 +10,7 @@ test('inquirySchema accepts a valid project inquiry payload', () => {
     email: 'aarav@example.com',
     company: 'Orbit Labs',
     serviceRequired: 'Generative AI & Agentic Solutions',
-    budget: '$15,000 – $35,000',
+    budget: '₹5,000 – ₹10,000',
     timeline: '1–2 Months',
     description:
       'We are looking to build an AI-assisted internal knowledge platform with a modern web interface.',
@@ -24,7 +25,7 @@ test('inquirySchema rejects short descriptions and honeypot spam', () => {
     fullName: 'Aarav',
     email: 'aarav@example.com',
     serviceRequired: 'Brand Identity & Visual Design',
-    budget: '$5,000 – $15,000',
+    budget: '₹1,000 – ₹3,000',
     timeline: '1–2 Months',
     description: 'Too short',
   });
@@ -34,7 +35,7 @@ test('inquirySchema rejects short descriptions and honeypot spam', () => {
     fullName: 'Bot User',
     email: 'bot@example.com',
     serviceRequired: 'Brand Identity & Visual Design',
-    budget: '$5,000 – $15,000',
+    budget: '₹1,000 – ₹3,000',
     timeline: '1–2 Months',
     description: 'This is a valid length description for a spam test payload.',
     website: 'https://spam.example.com',
@@ -111,4 +112,23 @@ test('POST /api/auth/login authenticates valid management credentials and /api/a
   } finally {
     server.close();
   }
+});
+
+test('buildBaseOrderId formats client name and first 6 phone digits as name@123456', () => {
+  assert.equal(buildBaseOrderId('Karan Prajapati', '9876543210'), 'Karan@987654');
+  assert.equal(buildBaseOrderId('Aarav', '+91 9123456789'), 'Aarav@919123');
+
+  const valid = createOrderSchema.safeParse({
+    clientName: 'Karan Prajapati',
+    phone: '9876543210',
+    email: 'karan@example.com',
+    projectName: 'Visarg Launch Portal',
+    serviceRequired: 'Full-Stack Web & Software Engineering',
+    paymentOption: 'UPI',
+    budget: '₹5,000 – ₹10,000',
+    timeline: '1–2 Months',
+    projectDescription: 'Full-stack web application with interactive 3D hero and admin panel.',
+    website: '',
+  });
+  assert.equal(valid.success, true);
 });

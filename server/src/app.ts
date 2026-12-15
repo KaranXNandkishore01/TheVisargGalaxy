@@ -9,6 +9,7 @@ import authRoutes from './routes/auth.routes.js';
 import contentRoutes from './routes/content.routes.js';
 import inquiryRoutes from './routes/inquiry.routes.js';
 import managementRoutes from './routes/management.routes.js';
+import orderRoutes from './routes/order.routes.js';
 
 export function createApp() {
   const app = express();
@@ -49,6 +50,7 @@ export function createApp() {
   });
 
   app.use('/api/inquiries', express.json({ limit: '16kb' }), inquiryRoutes);
+  app.use('/api/orders', express.json({ limit: '16kb' }), orderRoutes);
   app.use('/api/auth', express.json({ limit: '8kb' }), authRoutes);
   app.use('/api/content', contentRoutes);
   app.use('/api/admin', express.json({ limit: '4mb' }), managementRoutes);

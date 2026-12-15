@@ -17,11 +17,13 @@ import {
   fileToDataUrl,
   getAdminToken,
   ordersApi,
+  projectOrdersApi,
   projectsApi,
   servicesApi,
   verifySession,
   type BlogPostRecord,
   type OrderRecord,
+  type ProjectOrderRecord,
   type ProjectRecord,
   type ServiceOfferRecord,
 } from '@/services/managementApi';
@@ -45,6 +47,7 @@ export default function AdminDashboard() {
   const [error, setError] = useState<string | null>(null);
 
   const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [projectOrders, setProjectOrders] = useState<ProjectOrderRecord[]>([]);
   const [services, setServices] = useState<ServiceOfferRecord[]>([]);
   const [projects, setProjects] = useState<ProjectRecord[]>([]);
   const [blogs, setBlogs] = useState<BlogPostRecord[]>([]);
@@ -99,13 +102,16 @@ export default function AdminDashboard() {
   const loadAll = useCallback(async () => {
     setError(null);
     try {
-      const [ordersData, servicesData, projectsData, blogsData] = await Promise.all([
-        ordersApi.list(),
-        servicesApi.list(),
-        projectsApi.list(),
-        blogsApi.list(),
-      ]);
+      const [ordersData, projectOrdersData, servicesData, projectsData, blogsData] =
+        await Promise.all([
+          ordersApi.list(),
+          projectOrdersApi.list(),
+          servicesApi.list(),
+          projectsApi.list(),
+          blogsApi.list(),
+        ]);
       setOrders(ordersData);
+      setProjectOrders(projectOrdersData);
       setServices(servicesData);
       setProjects(projectsData);
       setBlogs(blogsData);
@@ -323,7 +329,11 @@ export default function AdminDashboard() {
       {/* Tabs */}
       <div className="mt-8 flex flex-wrap gap-2">
         {[
-          { id: 'orders' as const, label: `Orders & Inquiries (${orders.length})`, icon: ShoppingBag },
+          {
+            id: 'orders' as const,
+            label: `Orders & Inquiries (${projectOrders.length + orders.length})`,
+            icon: ShoppingBag,
+          },
           { id: 'services' as const, label: `Services & Offers (${services.length})`, icon: Briefcase },
           { id: 'projects' as const, label: `Projects & Images (${projects.length})`, icon: FolderKanban },
           { id: 'blogs' as const, label: `Blogs & Insights (${blogs.length})`, icon: FileText },
@@ -359,14 +369,108 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* TAB 1: ORDERS & INQUIRIES */}
+      {/* TAB 1: PROJECT ORDERS & INQUIRIES */}
       {activeTab === 'orders' && (
-        <div className="mt-8 space-y-4">
-          {orders.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-[#080D1B]/50 p-10 text-center text-sm text-[#A1A1AA]">
-              No client orders or project inquiries yet.
-            </div>
-          ) : (
+        <div className="mt-8 space-y-8">
+          <div className="space-y-4">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-[#06BBD9]">
+              Project Orders ({projectOrders.length})
+            </h2>
+            {projectOrders.length === 0 ? (
+              <div className="rounded-2xl border border-white/10 bg-[#080D1B]/50 p-8 text-sm text-[#A1A1AA]">
+                No project orders placed yet.
+              </div>
+            ) : (
+              projectOrders.map((po) => (
+                <div
+                  key={po._id}
+                  className="rounded-2xl border border-[#06BBD9]/25 bg-[#080D1B]/65 p-6 backdrop-blur-xl"
+                >
+                  <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="rounded-full bg-[#087BFA]/20 px-3 py-0.5 font-mono text-xs font-bold text-[#06BBD9]">
+                          {po.orderId}
+                        </span>
+                        <h3 className="font-display text-lg font-bold text-white">
+                          {po.projectName}
+                        </h3>
+                      </div>
+                      <p className="text-xs text-[#A1A1AA]">
+                        {po.clientName} ({po.phone} • {po.email}) • {po.serviceRequired} • Payment:{' '}
+                        <strong className="text-white">{po.paymentOption}</strong> • Budget:{' '}
+                        <strong className="text-white">{po.budget}</strong>
+                      </p>
+                      <p className="pt-1 text-sm text-white/85">{po.projectDescription}</p>
+                      <input
+                        type="text"
+                        defaultValue={po.statusNote}
+                        onBlur={async (e) => {
+                          const note = e.target.value.trim();
+                          if (note === po.statusNote) return;
+                          const updated = await projectOrdersApi.update(po._id, po.status, note);
+                          setProjectOrders((prev) =>
+                            prev.map((x) => (x._id === po._id ? updated : x))
+                          );
+                          notify('Project status note saved.');
+                        }}
+                        placeholder="Public status note visible to client..."
+                        className="mt-2 w-full max-w-xl rounded-xl border border-white/10 bg-[#050505]/80 px-3 py-2 text-xs text-white focus:border-[#06BBD9] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <select
+                        aria-label="Project order status"
+                        value={po.status}
+                        onChange={async (e) => {
+                          const nextStatus = e.target.value as ProjectOrderRecord['status'];
+                          const updated = await projectOrdersApi.update(
+                            po._id,
+                            nextStatus,
+                            po.statusNote
+                          );
+                          setProjectOrders((prev) =>
+                            prev.map((x) => (x._id === po._id ? updated : x))
+                          );
+                          notify('Project order status updated.');
+                        }}
+                        className="rounded-xl border border-white/15 bg-[#050505] px-3 py-2 text-xs text-white focus:border-[#06BBD9]"
+                      >
+                        <option value="placed">Order Placed</option>
+                        <option value="reviewed">Under Review</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="on_hold">On Hold</option>
+                      </select>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await projectOrdersApi.remove(po._id);
+                          setProjectOrders((prev) => prev.filter((x) => x._id !== po._id));
+                          notify('Project order deleted.');
+                        }}
+                        aria-label="Delete project order"
+                        className="rounded-xl border border-white/10 p-2 text-white/60 hover:border-rose-400/50 hover:text-rose-300"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-white/60">
+              General Inquiries ({orders.length})
+            </h2>
+            {orders.length === 0 ? (
+              <div className="rounded-2xl border border-white/10 bg-[#080D1B]/50 p-8 text-center text-sm text-[#A1A1AA]">
+                No general project inquiries yet.
+              </div>
+            ) : (
             orders.map((order) => (
               <div
                 key={order._id}
@@ -421,7 +525,8 @@ export default function AdminDashboard() {
                 </div>
               </div>
             ))
-          )}
+            )}
+          </div>
         </div>
       )}
 

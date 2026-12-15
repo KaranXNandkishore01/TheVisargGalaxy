@@ -16,11 +16,21 @@ import {
   updateProjectHandler,
   updateServiceHandler,
 } from '../controllers/management.controller.js';
+import {
+  deleteProjectOrderAdminHandler,
+  listProjectOrdersAdminHandler,
+  updateProjectOrderAdminHandler,
+} from '../controllers/order.controller.js';
 import { requireAdminAuth } from '../middleware/auth.middleware.js';
 
 const router = Router();
 
 router.use(requireAdminAuth);
+
+// Project Orders
+router.get('/project-orders', listProjectOrdersAdminHandler);
+router.patch('/project-orders/:id', updateProjectOrderAdminHandler);
+router.delete('/project-orders/:id', deleteProjectOrderAdminHandler);
 
 // Orders / Inquiries
 router.get('/orders', listOrdersHandler);

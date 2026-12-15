@@ -1,6 +1,7 @@
 import { STUDIO_CONFIG } from '@/lib/env';
 
 const TOKEN_STORAGE_KEY = 'visarg_mngt_token';
+export const AUTH_CHANGE_EVENT = 'visarg-auth-change';
 
 export function getAdminToken(): string | null {
   return sessionStorage.getItem(TOKEN_STORAGE_KEY);
@@ -8,10 +9,12 @@ export function getAdminToken(): string | null {
 
 export function setAdminToken(token: string): void {
   sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+  window.dispatchEvent(new Event(AUTH_CHANGE_EVENT));
 }
 
 export function clearAdminToken(): void {
   sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+  window.dispatchEvent(new Event(AUTH_CHANGE_EVENT));
 }
 
 async function adminFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -110,6 +113,34 @@ export async function loginManagement(userId: string, password: string) {
 export async function verifySession() {
   return adminFetch<{ userId: string; role: string }>('/auth/me');
 }
+
+export interface ProjectOrderRecord {
+  _id: string;
+  orderId: string;
+  clientName: string;
+  phone: string;
+  email: string;
+  projectName: string;
+  serviceRequired: string;
+  paymentOption: string;
+  budget: string;
+  timeline: string;
+  projectDescription: string;
+  status: 'placed' | 'reviewed' | 'in_progress' | 'completed' | 'on_hold';
+  statusNote: string;
+  createdAt: string;
+}
+
+export const projectOrdersApi = {
+  list: () => adminFetch<ProjectOrderRecord[]>('/admin/project-orders'),
+  update: (id: string, status: ProjectOrderRecord['status'], statusNote: string) =>
+    adminFetch<ProjectOrderRecord>(`/admin/project-orders/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status, statusNote }),
+    }),
+  remove: (id: string) =>
+    adminFetch<{ message: string }>(`/admin/project-orders/${id}`, { method: 'DELETE' }),
+};
 
 export const ordersApi = {
   list: () => adminFetch<OrderRecord[]>('/admin/orders'),

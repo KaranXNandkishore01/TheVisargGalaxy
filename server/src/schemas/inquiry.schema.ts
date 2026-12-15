@@ -9,10 +9,9 @@ export const SERVICE_OPTIONS = [
 ] as const;
 
 export const BUDGET_OPTIONS = [
-  'Under $5,000',
-  '$5,000 – $15,000',
-  '$15,000 – $35,000',
-  '$35,000+',
+  '₹1,000 – ₹3,000',
+  '₹5,000 – ₹10,000',
+  'Custom',
   'To Be Discussed',
 ] as const;
 

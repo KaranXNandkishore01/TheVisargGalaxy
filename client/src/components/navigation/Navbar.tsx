@@ -1,9 +1,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, LayoutDashboard, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { VisargLogo } from '@/components/common/VisargLogo';
 import { MagneticButton } from '@/components/animations/MagneticButton';
+import { AUTH_CHANGE_EVENT, getAdminToken } from '@/services/managementApi';
 
 interface NavItem {
   label: string;
@@ -23,9 +24,23 @@ const NAV_ITEMS: NavItem[] = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isManagementLoggedIn, setIsManagementLoggedIn] = useState(() =>
+    Boolean(getAdminToken())
+  );
   const location = useLocation();
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const syncAuth = () => setIsManagementLoggedIn(Boolean(getAdminToken()));
+    syncAuth();
+    window.addEventListener(AUTH_CHANGE_EVENT, syncAuth);
+    window.addEventListener('storage', syncAuth);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -123,10 +138,22 @@ export function Navbar() {
             })}
           </ul>
 
-          <MagneticButton to="/contact" variant="primary" className="px-5 py-2.5 text-xs uppercase tracking-[0.14em]">
-            <span>Let&apos;s Talk</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </MagneticButton>
+          <div className="flex items-center gap-3">
+            {isManagementLoggedIn && (
+              <MagneticButton
+                to="/management"
+                variant="secondary"
+                className="px-4 py-2.5 text-xs uppercase tracking-[0.14em]"
+              >
+                <LayoutDashboard className="h-3.5 w-3.5 text-[#06BBD9]" aria-hidden="true" />
+                <span>Dashboard</span>
+              </MagneticButton>
+            )}
+            <MagneticButton to="/contact" variant="primary" className="px-5 py-2.5 text-xs uppercase tracking-[0.14em]">
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </MagneticButton>
+          </div>
         </div>
 
         {/* Mobile Toggle */}
@@ -175,6 +202,16 @@ export function Navbar() {
             </ul>
 
             <div className="space-y-4 pt-6">
+              {isManagementLoggedIn && (
+                <Link
+                  to="/management"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#06BBD9]/45 bg-[#080D1B]/80 px-6 py-3.5 text-sm font-semibold uppercase tracking-widest text-[#06BBD9]"
+                >
+                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                  <span>Dashboard</span>
+                </Link>
+              )}
               <Link
                 to="/contact"
                 onClick={() => setMobileOpen(false)}
