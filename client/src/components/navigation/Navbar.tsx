@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, LayoutDashboard, Menu, X } from 'lucide-react';
+import { ArrowUpRight, LayoutDashboard } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { VisargLogo } from '@/components/common/VisargLogo';
@@ -57,8 +57,15 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    if (mobileOpen) {
+      window.addEventListener('keydown', onKeyDown);
+    }
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);
 
@@ -156,31 +163,65 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
+        {/* Mobile Toggle (Animated Morphing Glass Button) */}
+        <motion.button
           type="button"
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition-colors hover:border-[#06BBD9]/50 md:hidden"
+          className={`relative z-50 inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border backdrop-blur-xl transition-all duration-300 md:hidden ${
+            mobileOpen
+              ? 'border-[#06BBD9]/70 bg-[#087BFA]/20 shadow-[0_0_24px_rgba(6,187,217,0.35)]'
+              : 'border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#06BBD9]/50 hover:bg-white/[0.1]'
+          }`}
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <motion.span
+            aria-hidden="true"
+            animate={
+              mobileOpen
+                ? { rotate: 45, y: 7, backgroundColor: '#06BBD9' }
+                : { rotate: 0, y: 0, backgroundColor: '#FFFFFF' }
+            }
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="block h-[2px] w-5 rounded-full"
+          />
+          <motion.span
+            aria-hidden="true"
+            animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.2 }}
+            className="block h-[2px] w-3.5 self-end mr-3 rounded-full bg-[#06BBD9]"
+          />
+          <motion.span
+            aria-hidden="true"
+            animate={
+              mobileOpen
+                ? { rotate: -45, y: -7, backgroundColor: '#06BBD9' }
+                : { rotate: 0, y: 0, backgroundColor: '#FFFFFF' }
+            }
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="block h-[2px] w-5 rounded-full"
+          />
+        </motion.button>
       </nav>
 
-      {/* Animated Mobile Menu */}
+      {/* Animated Full-Screen Glassmorphic Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-nav-drawer"
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, backdropFilter: 'blur(0px)' }}
+            animate={{ opacity: 1, backdropFilter: 'blur(24px)' }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-[68px] bottom-0 z-40 flex flex-col justify-between border-t border-white/[0.08] bg-[#050505]/98 px-6 py-8 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#050505]/92 px-6 pt-24 pb-8 md:hidden"
           >
-            <ul className="flex flex-col gap-3">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(8,123,250,0.18),transparent_70%)]"
+            />
+            <ul className="relative z-10 flex flex-col gap-2">
               {NAV_ITEMS.map((item, idx) => (
                 <motion.li
                   key={item.label}

@@ -3,7 +3,7 @@ export const STUDIO_CONFIG = {
   tagline: 'Where Visual Craftsmanship Meets Intelligent Engineering.',
   contactEmail:
     import.meta.env.VITE_CONTACT_EMAIL || 'hello@thevisarggalaxy.example',
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || '/api',
+  apiBaseUrl: (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, ''),
   siteUrl: import.meta.env.VITE_SITE_URL || '',
   logoPath: '/assets/visarg-logo.jpg',
   symbolPath: '/assets/visarg-symbol.png',
