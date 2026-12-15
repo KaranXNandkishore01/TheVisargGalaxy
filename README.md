@@ -169,8 +169,33 @@ npm run build
 
 ---
 
-## Deployment Notes
+## Deployment Instructions (Render + Vercel)
 
-1. Set `NODE_ENV=production`, a production `MONGODB_URI`, and the deployed frontend origin in `CORS_ORIGIN`.
-2. Build both workspaces with `npm run build`.
-3. Serve `server/dist/server.js` via `npm --prefix server run start` behind a reverse proxy (Nginx, Caddy, or cloud load balancer) and deploy `client/dist/` to your static/CDN host or serve behind the same domain.
+### 1. Deploy Backend (`server/`) on Render
+1. Push your repository to GitHub.
+2. In Render, create a **New Web Service** (or use **Blueprint** with the included `render.yaml`):
+   - **Root Directory**: `server`
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npm run start`
+   - **Health Check Path**: `/api/health`
+3. Add these **Environment Variables** in Render:
+   - `NODE_ENV` = `production`
+   - `MONGODB_URI` = your MongoDB Atlas connection string
+   - `CORS_ORIGIN` = your Vercel URL (e.g. `https://the-visarg-galaxy.vercel.app`)
+   - `ADMIN_USER_ID` = your management user ID
+   - `ADMIN_PASSWORD` = your management password
+   - `JWT_SECRET` = a long random secret string
+4. Copy your Render URL (e.g. `https://the-visarg-galaxy-api.onrender.com`).
+
+### 2. Deploy Frontend (`client/`) on Vercel
+1. In Vercel, import the same GitHub repository:
+   - **Framework Preset**: `Vite`
+   - **Root Directory**: `client`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+   - (`client/vercel.json` is already included for React Router SPA rewrites.)
+2. Add these **Environment Variables** in Vercel:
+   - `VITE_API_BASE_URL` = `https://<your-render-service>.onrender.com/api`
+   - `VITE_CONTACT_EMAIL` = your studio email
+   - `VITE_SITE_URL` = your Vercel domain
+3. Deploy, then verify `CORS_ORIGIN` on Render matches your live Vercel domain.
