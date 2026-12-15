@@ -9,11 +9,15 @@ interface RevealProps {
   className?: string;
 }
 
+/**
+ * Depth-emergent scroll reveal: elements come forward out of Z-depth
+ * with subtle scale and 3D perspective unfold as the user moves through the site.
+ */
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.65,
-  yOffset = 28,
+  duration = 0.7,
+  yOffset = 34,
   className = '',
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -23,18 +27,20 @@ export function Reveal({
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div style={{ perspective: 1000 }} className={className}>
+      <motion.div
+        initial={{ opacity: 0, y: yOffset, scale: 0.94, rotateX: 6 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+        viewport={{ once: true, amount: 0.14 }}
+        transition={{
+          duration,
+          delay,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
