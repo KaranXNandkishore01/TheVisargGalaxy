@@ -154,12 +154,18 @@ export function Navbar() {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white backdrop-blur-md transition-all duration-300 hover:border-[#06BBD9]/60 hover:text-[#06BBD9]"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#06BBD9]/45 bg-[#080D1B]/85 px-3.5 text-xs font-semibold text-white shadow-[0_0_16px_rgba(8,123,250,0.22)] backdrop-blur-md transition-all duration-300 hover:border-[#06BBD9] hover:text-[#06BBD9]"
             >
               {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-[#06BBD9]" aria-hidden="true" />
+                <>
+                  <Sun className="h-4 w-4 text-[#06BBD9]" aria-hidden="true" />
+                  <span className="hidden xl:inline">Light</span>
+                </>
               ) : (
-                <Moon className="h-4 w-4 text-[#087BFA]" aria-hidden="true" />
+                <>
+                  <Moon className="h-4 w-4 text-[#087BFA]" aria-hidden="true" />
+                  <span className="hidden xl:inline">Dark</span>
+                </>
               )}
             </button>
             {isManagementLoggedIn && (
@@ -185,7 +191,7 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white backdrop-blur-xl transition-all hover:border-[#06BBD9]/60"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#06BBD9]/45 bg-[#080D1B]/85 text-white shadow-[0_0_16px_rgba(8,123,250,0.22)] backdrop-blur-xl transition-all hover:border-[#06BBD9]"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4 text-[#06BBD9]" aria-hidden="true" />
@@ -291,6 +297,23 @@ export function Navbar() {
             </ul>
 
             <div className="relative z-10 space-y-3 pt-6">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-[#06BBD9]/45 bg-[#080D1B]/85 px-6 py-3.5 text-sm font-semibold uppercase tracking-widest text-white"
+              >
+                {theme === 'dark' ? (
+                  <>
+                    <Sun className="h-4 w-4 text-[#06BBD9]" aria-hidden="true" />
+                    <span>Switch to Light Theme</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="h-4 w-4 text-[#087BFA]" aria-hidden="true" />
+                    <span>Switch to Dark Theme</span>
+                  </>
+                )}
+              </button>
               {isManagementLoggedIn && (
                 <Link
                   to="/management"
