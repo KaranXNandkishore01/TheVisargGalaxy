@@ -95,13 +95,14 @@ export function Navbar() {
   };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'border-b border-white/[0.15] bg-[#080D1B]/80 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl'
-          : 'border-b border-white/[0.08] bg-[#050505]/45 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl'
-      }`}
-    >
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+          scrolled || mobileOpen
+            ? 'border-b border-white/[0.15] bg-[#080D1B]/85 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl'
+            : 'border-b border-white/[0.08] bg-[#050505]/55 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl'
+        }`}
+      >
       <nav
         aria-label="Primary Navigation"
         className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
@@ -163,7 +164,7 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Toggle (Animated Morphing Glass Button) */}
+        {/* Mobile Toggle (High-Visibility Animated Morphing Glass Button) */}
         <motion.button
           type="button"
           whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
@@ -173,81 +174,98 @@ export function Navbar() {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           className={`relative z-50 inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border backdrop-blur-xl transition-all duration-300 md:hidden ${
             mobileOpen
-              ? 'border-[#06BBD9]/70 bg-[#087BFA]/20 shadow-[0_0_24px_rgba(6,187,217,0.35)]'
-              : 'border-white/15 bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#06BBD9]/50 hover:bg-white/[0.1]'
+              ? 'border-[#06BBD9] bg-[#087BFA]/30 shadow-[0_0_24px_rgba(6,187,217,0.45)]'
+              : 'border-[#06BBD9]/45 bg-[#080D1B]/85 shadow-[0_0_18px_rgba(8,123,250,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] hover:border-[#06BBD9] hover:bg-[#087BFA]/20'
           }`}
         >
           <motion.span
             aria-hidden="true"
             animate={
               mobileOpen
-                ? { rotate: 45, y: 7, backgroundColor: '#06BBD9' }
+                ? { rotate: 45, y: 7, backgroundColor: '#FFFFFF' }
                 : { rotate: 0, y: 0, backgroundColor: '#FFFFFF' }
             }
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="block h-[2px] w-5 rounded-full"
+            className="block h-[2.5px] w-5 rounded-full"
           />
           <motion.span
             aria-hidden="true"
             animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
             transition={{ duration: 0.2 }}
-            className="block h-[2px] w-3.5 self-end mr-3 rounded-full bg-[#06BBD9]"
+            className="block h-[2.5px] w-4 rounded-full bg-[#06BBD9]"
           />
           <motion.span
             aria-hidden="true"
             animate={
               mobileOpen
-                ? { rotate: -45, y: -7, backgroundColor: '#06BBD9' }
+                ? { rotate: -45, y: -7, backgroundColor: '#FFFFFF' }
                 : { rotate: 0, y: 0, backgroundColor: '#FFFFFF' }
             }
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="block h-[2px] w-5 rounded-full"
+            className="block h-[2.5px] w-5 rounded-full"
           />
         </motion.button>
       </nav>
+    </header>
 
-      {/* Animated Full-Screen Glassmorphic Mobile Menu */}
+      {/* Animated Full-Screen Glassmorphic Mobile Menu (sibling of header so backdrop-filter never clips fixed position) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-nav-drawer"
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, backdropFilter: 'blur(0px)' }}
-            animate={{ opacity: 1, backdropFilter: 'blur(24px)' }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#050505]/92 px-6 pt-24 pb-8 md:hidden"
+            className="fixed inset-0 z-40 flex h-[100dvh] flex-col justify-between overflow-y-auto bg-[#050505]/95 px-5 pt-24 pb-8 backdrop-blur-2xl md:hidden"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(8,123,250,0.18),transparent_70%)]"
+              className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(8,123,250,0.24),rgba(6,187,217,0.08)_50%,transparent_75%)]"
             />
-            <ul className="relative z-10 flex flex-col gap-2">
-              {NAV_ITEMS.map((item, idx) => (
-                <motion.li
-                  key={item.label}
-                  initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.04, duration: 0.25 }}
-                >
-                  <Link
-                    to={item.to}
-                    onClick={(e) => handleNavClick(item, e)}
-                    className={`flex items-center justify-between border-b border-white/[0.06] py-3.5 font-display text-2xl font-medium transition-colors ${isActive(item) ? 'text-[#06BBD9]' : 'text-white/90 hover:text-white'
-                      }`}
+            <ul className="relative z-10 flex flex-col gap-3">
+              {NAV_ITEMS.map((item, idx) => {
+                const active = isActive(item);
+                return (
+                  <motion.li
+                    key={item.label}
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: -14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.04, duration: 0.25 }}
                   >
-                    <span>{item.label}</span>
-                    <ArrowUpRight className="h-5 w-5 text-white/40" aria-hidden="true" />
-                  </Link>
-                </motion.li>
-              ))}
+                    <Link
+                      to={item.to}
+                      onClick={(e) => handleNavClick(item, e)}
+                      className={`flex items-center justify-between rounded-2xl border px-5 py-4 backdrop-blur-md transition-all ${
+                        active
+                          ? 'border-[#06BBD9]/65 bg-[#087BFA]/15 text-white shadow-[0_0_24px_rgba(6,187,217,0.2)]'
+                          : 'border-white/[0.1] bg-white/[0.04] text-white/95 hover:border-[#06BBD9]/45 hover:bg-white/[0.08]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <span className="font-mono text-xs text-[#06BBD9]">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-display text-xl font-semibold">
+                          {item.label}
+                        </span>
+                      </div>
+                      <ArrowUpRight
+                        className={`h-5 w-5 ${active ? 'text-[#06BBD9]' : 'text-white/50'}`}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </motion.li>
+                );
+              })}
             </ul>
 
-            <div className="space-y-4 pt-6">
+            <div className="relative z-10 space-y-3 pt-6">
               {isManagementLoggedIn && (
                 <Link
                   to="/management"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#06BBD9]/45 bg-[#080D1B]/80 px-6 py-3.5 text-sm font-semibold uppercase tracking-widest text-[#06BBD9]"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#06BBD9]/55 bg-[#080D1B]/90 px-6 py-3.5 text-sm font-semibold uppercase tracking-widest text-[#06BBD9]"
                 >
                   <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
                   <span>Dashboard</span>
@@ -256,18 +274,18 @@ export function Navbar() {
               <Link
                 to="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-visarg-gradient px-6 py-4 text-sm font-semibold uppercase tracking-widest text-white"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-visarg-gradient px-6 py-4 text-sm font-semibold uppercase tracking-widest text-white shadow-[0_0_28px_rgba(8,123,250,0.35)]"
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <p className="text-center text-xs text-[#A1A1AA]">
+              <p className="pt-1 text-center text-xs text-[#A1A1AA]">
                 Where Visual Craftsmanship Meets Intelligent Engineering.
               </p>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

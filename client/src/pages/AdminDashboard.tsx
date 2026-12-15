@@ -7,6 +7,7 @@ import {
   Plus,
   ShoppingBag,
   Trash2,
+  Users,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -20,15 +21,17 @@ import {
   projectOrdersApi,
   projectsApi,
   servicesApi,
+  teamApi,
   verifySession,
   type BlogPostRecord,
   type OrderRecord,
   type ProjectOrderRecord,
   type ProjectRecord,
   type ServiceOfferRecord,
+  type TeamMemberRecord,
 } from '@/services/managementApi';
 
-type TabId = 'orders' | 'services' | 'projects' | 'blogs';
+type TabId = 'orders' | 'services' | 'projects' | 'blogs' | 'team';
 
 function toSlug(input: string): string {
   return input
@@ -51,6 +54,7 @@ export default function AdminDashboard() {
   const [services, setServices] = useState<ServiceOfferRecord[]>([]);
   const [projects, setProjects] = useState<ProjectRecord[]>([]);
   const [blogs, setBlogs] = useState<BlogPostRecord[]>([]);
+  const [team, setTeam] = useState<TeamMemberRecord[]>([]);
 
   // Service / Offer Form State
   const [serviceForm, setServiceForm] = useState<ServiceOfferRecord>({
@@ -97,24 +101,36 @@ export default function AdminDashboard() {
   });
   const [blogBodyInput, setBlogBodyInput] = useState('');
 
+  // Team Member Form State
+  const [teamForm, setTeamForm] = useState<TeamMemberRecord>({
+    name: '',
+    designation: 'Founder & CEO',
+    thought: '',
+    photoUrl: '',
+    order: 1,
+    isPublished: true,
+  });
+
   usePageMeta('Management Dashboard — The Visarg Galaxy', 'Studio management dashboard.');
 
   const loadAll = useCallback(async () => {
     setError(null);
     try {
-      const [ordersData, projectOrdersData, servicesData, projectsData, blogsData] =
+      const [ordersData, projectOrdersData, servicesData, projectsData, blogsData, teamData] =
         await Promise.all([
           ordersApi.list(),
           projectOrdersApi.list(),
           servicesApi.list(),
           projectsApi.list(),
           blogsApi.list(),
+          teamApi.list(),
         ]);
       setOrders(ordersData);
       setProjectOrders(projectOrdersData);
       setServices(servicesData);
       setProjects(projectsData);
       setBlogs(blogsData);
+      setTeam(teamData);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load dashboard data.');
     }
@@ -293,6 +309,36 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleTeamPhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await fileToDataUrl(file);
+      setTeamForm((prev) => ({ ...prev, photoUrl: dataUrl }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Photo upload failed.');
+    }
+  };
+
+  const handleCreateTeamMember = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const created = await teamApi.create(teamForm);
+      setTeam((prev) => [...prev, created]);
+      setTeamForm({
+        name: '',
+        designation: 'Founder & CEO',
+        thought: '',
+        photoUrl: '',
+        order: team.length + 2,
+        isPublished: true,
+      });
+      notify('Team member added.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to add team member.');
+    }
+  };
+
   const inputCls =
     'w-full rounded-xl border border-white/15 bg-[#050505]/90 px-4 py-2.5 text-sm text-white placeholder-white/30 focus:border-[#06BBD9] focus:outline-none';
 
@@ -337,6 +383,7 @@ export default function AdminDashboard() {
           { id: 'services' as const, label: `Services & Offers (${services.length})`, icon: Briefcase },
           { id: 'projects' as const, label: `Projects & Images (${projects.length})`, icon: FolderKanban },
           { id: 'blogs' as const, label: `Blogs & Insights (${blogs.length})`, icon: FileText },
+          { id: 'team' as const, label: `Team (${team.length})`, icon: Users },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -906,6 +953,137 @@ export default function AdminDashboard() {
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: TEAM MEMBERS */}
+      {activeTab === 'team' && (
+        <div className="mt-8 grid gap-8 lg:grid-cols-12">
+          <form
+            onSubmit={handleCreateTeamMember}
+            className="space-y-4 rounded-2xl border border-white/10 bg-[#080D1B]/65 p-6 lg:col-span-5"
+          >
+            <h2 className="font-display text-lg font-bold text-white">
+              Add Team Member
+            </h2>
+            <input
+              required
+              placeholder="Full Name"
+              value={teamForm.name}
+              onChange={(e) => setTeamForm((p) => ({ ...p, name: e.target.value }))}
+              className={inputCls}
+            />
+            <div className="grid grid-cols-2 gap-3">
+              <select
+                value={teamForm.designation}
+                onChange={(e) =>
+                  setTeamForm((p) => ({ ...p, designation: e.target.value }))
+                }
+                className={inputCls}
+              >
+                <option value="Founder & CEO">Founder &amp; CEO</option>
+                <option value="Sketch Artist">Sketch Artist</option>
+                <option value="Core Team Head">Core Team Head</option>
+              </select>
+              <input
+                type="number"
+                min={1}
+                placeholder="Display Order"
+                value={teamForm.order}
+                onChange={(e) =>
+                  setTeamForm((p) => ({ ...p, order: Number(e.target.value) || 1 }))
+                }
+                className={inputCls}
+              />
+            </div>
+            <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#06BBD9]/45 bg-[#050505]/70 p-4 text-xs text-[#06BBD9] hover:bg-[#080D1B]">
+              <ImagePlus className="h-4 w-4" />
+              <span>Upload Photo (max 1.8 MB)</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleTeamPhotoUpload}
+                className="hidden"
+              />
+            </label>
+            <input
+              placeholder="Or paste Photo URL"
+              value={teamForm.photoUrl}
+              onChange={(e) => setTeamForm((p) => ({ ...p, photoUrl: e.target.value }))}
+              className={inputCls}
+            />
+            {teamForm.photoUrl && (
+              <img
+                src={teamForm.photoUrl}
+                alt="Team preview"
+                className="h-32 w-full rounded-xl object-cover"
+              />
+            )}
+            <textarea
+              required
+              rows={3}
+              placeholder="Their personal thought / quote..."
+              value={teamForm.thought}
+              onChange={(e) => setTeamForm((p) => ({ ...p, thought: e.target.value }))}
+              className={inputCls}
+            />
+            <button
+              type="submit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-visarg-gradient px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Save Team Member</span>
+            </button>
+          </form>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:self-start">
+            {team.length === 0 ? (
+              <div className="col-span-full rounded-2xl border border-white/10 bg-[#080D1B]/50 p-8 text-sm text-[#A1A1AA]">
+                No custom team members saved yet. Adding members here replaces the default About section placeholders.
+              </div>
+            ) : (
+              team.map((member) => (
+                <div
+                  key={member._id}
+                  className="overflow-hidden rounded-2xl border border-white/10 bg-[#080D1B]/60"
+                >
+                  {member.photoUrl && (
+                    <img
+                      src={member.photoUrl}
+                      alt={member.name}
+                      className="h-36 w-full object-cover"
+                    />
+                  )}
+                  <div className="flex items-start justify-between gap-3 p-4">
+                    <div>
+                      <span className="font-mono text-[10px] uppercase text-[#06BBD9]">
+                        {member.designation}
+                      </span>
+                      <h3 className="mt-1 font-display text-base font-semibold text-white">
+                        {member.name}
+                      </h3>
+                      <p className="mt-1 text-xs italic text-[#A1A1AA]">
+                        &ldquo;{member.thought}&rdquo;
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (!member._id) return;
+                        await teamApi.remove(member._id);
+                        setTeam((p) => p.filter((x) => x._id !== member._id));
+                        notify('Team member removed.');
+                      }}
+                      className="rounded-lg p-1.5 text-white/50 hover:text-rose-300"
+                      aria-label="Delete team member"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               ))
             )}

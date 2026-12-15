@@ -53,3 +53,12 @@ export const blogPostSchema = z.object({
   authorNote: z.string().trim().max(160).optional().default('The Visarg Galaxy Studio'),
   isPublished: z.boolean().optional().default(true),
 });
+
+export const teamMemberSchema = z.object({
+  name: z.string().trim().min(2, 'Name is required.').max(120),
+  designation: z.string().trim().min(2, 'Designation is required.').max(120),
+  thought: z.string().trim().min(5, 'Thought is required.').max(600),
+  photoUrl: z.string().trim().max(3_000_000).optional().default(''),
+  order: z.coerce.number().int().min(1).max(100).optional().default(1),
+  isPublished: z.boolean().optional().default(true),
+});

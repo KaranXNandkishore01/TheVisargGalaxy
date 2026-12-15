@@ -101,6 +101,16 @@ export interface BlogPostRecord {
   isPublished: boolean;
 }
 
+export interface TeamMemberRecord {
+  _id?: string;
+  name: string;
+  designation: string;
+  thought: string;
+  photoUrl: string;
+  order: number;
+  isPublished: boolean;
+}
+
 export async function loginManagement(userId: string, password: string) {
   const data = await adminFetch<{ token: string; userId: string }>('/auth/login', {
     method: 'POST',
@@ -199,6 +209,22 @@ export const blogsApi = {
     }),
   remove: (id: string) =>
     adminFetch<{ message: string }>(`/admin/blogs/${id}`, { method: 'DELETE' }),
+};
+
+export const teamApi = {
+  list: () => adminFetch<TeamMemberRecord[]>('/admin/team'),
+  create: (payload: TeamMemberRecord) =>
+    adminFetch<TeamMemberRecord>('/admin/team', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  update: (id: string, payload: TeamMemberRecord) =>
+    adminFetch<TeamMemberRecord>(`/admin/team/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  remove: (id: string) =>
+    adminFetch<{ message: string }>(`/admin/team/${id}`, { method: 'DELETE' }),
 };
 
 export function fileToDataUrl(file: File): Promise<string> {

@@ -1,6 +1,7 @@
 import { Reveal } from '@/components/animations/Reveal';
 import { SpatialBlock3D } from '@/components/animations/SpatialBlock3D';
 import { Tilt3DCard } from '@/components/animations/Tilt3DCard';
+import { TeamSection } from '@/components/sections/TeamSection';
 
 const STUDIO_DIMENSIONS = [
   'Brand strategy',
@@ -88,6 +89,8 @@ export function StudioIntroSection() {
             </Reveal>
           </div>
         </div>
+
+        <TeamSection />
       </SpatialBlock3D>
     </section>
   );

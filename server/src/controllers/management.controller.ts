@@ -4,10 +4,12 @@ import { BlogPost } from '../models/BlogPost.js';
 import { Inquiry } from '../models/Inquiry.js';
 import { Project } from '../models/Project.js';
 import { ServiceOffer } from '../models/ServiceOffer.js';
+import { TeamMember } from '../models/TeamMember.js';
 import {
   blogPostSchema,
   projectSchema,
   serviceOfferSchema,
+  teamMemberSchema,
   updateOrderSchema,
 } from '../schemas/management.schema.js';
 import { ApiError } from '../utils/ApiError.js';
@@ -282,6 +284,76 @@ export async function deleteBlogHandler(
     const deleted = await BlogPost.findByIdAndDelete(req.params.id).lean();
     if (!deleted) throw new ApiError(404, 'Blog post not found.');
     res.status(200).json({ success: true, message: 'Blog post deleted.' });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/* -------------------- TEAM MEMBERS -------------------- */
+
+export async function listTeamAdminHandler(
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    assertDb();
+    const members = await TeamMember.find().sort({ order: 1, createdAt: 1 }).lean();
+    res.status(200).json({ success: true, data: members });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function createTeamMemberHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    assertDb();
+    const parsed = teamMemberSchema.safeParse(req.body);
+    if (!parsed.success) {
+      throw new ApiError(400, 'Invalid team member data.', parsed.error.flatten().fieldErrors);
+    }
+    const created = await TeamMember.create(parsed.data);
+    res.status(201).json({ success: true, data: created });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function updateTeamMemberHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    assertDb();
+    const parsed = teamMemberSchema.safeParse(req.body);
+    if (!parsed.success) {
+      throw new ApiError(400, 'Invalid team member data.', parsed.error.flatten().fieldErrors);
+    }
+    const updated = await TeamMember.findByIdAndUpdate(req.params.id, parsed.data, {
+      new: true,
+    }).lean();
+    if (!updated) throw new ApiError(404, 'Team member not found.');
+    res.status(200).json({ success: true, data: updated });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function deleteTeamMemberHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    assertDb();
+    const deleted = await TeamMember.findByIdAndDelete(req.params.id).lean();
+    if (!deleted) throw new ApiError(404, 'Team member not found.');
+    res.status(200).json({ success: true, message: 'Team member removed.' });
   } catch (error) {
     next(error);
   }

@@ -169,7 +169,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`The Visarg Galaxy on ${social.name}`}
                     title={social.name}
-                    className="group inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#06BBD9]/60 hover:bg-white/[0.1] hover:shadow-[0_6px_20px_rgba(6,187,217,0.28)]"
+                    className="group inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.05] shadow-[0_4px_18px_rgba(8,123,250,0.42)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.1] hover:shadow-[0_8px_28px_rgba(8,123,250,0.75)]"
                   >
                     <img
                       src={social.icon}
