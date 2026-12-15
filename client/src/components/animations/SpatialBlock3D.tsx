@@ -1,12 +1,12 @@
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { useDeviceProfile } from '@/hooks/useDeviceProfile';
 
 interface SpatialBlock3DProps {
   children: ReactNode;
@@ -16,8 +16,9 @@ interface SpatialBlock3DProps {
 }
 
 /**
- * 3D spatial slab/block wrapper that continuously emerges along Z-depth with
- * the scroller and shifts/tilts subtly with the mouse cursor for a 3D exploration feel.
+ * 3D spatial slab/block wrapper that adapts automatically across mobile, tablet,
+ * and desktop: mobile uses clean vertical Z-emergence without horizontal drift,
+ * while tablet and desktop add proportional cursor-driven 3D parallax.
  */
 export function SpatialBlock3D({
   children,
@@ -26,36 +27,35 @@ export function SpatialBlock3D({
   depthShift = 18,
 }: SpatialBlock3DProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const [canTrackPointer, setCanTrackPointer] = useState(false);
+  const { tier, isTouch, reducedMotion } = useDeviceProfile();
+
+  const scaleFactor = tier === 'mobile' || isTouch ? 0 : tier === 'tablet' ? 0.5 : 1;
+  const effectiveTilt = tiltIntensity * scaleFactor;
+  const effectiveShift = depthShift * scaleFactor;
+  const canTrackPointer = scaleFactor > 0 && !reducedMotion;
 
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start 95%', 'end 10%'],
   });
 
-  // Scroll-driven 3D emergence: comes forward toward the viewer as it enters center
-  const scrollScale = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [0.94, 1, 1, 0.97]);
-  const scrollRotateX = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [6, 0, 0, -4]);
-  const scrollY = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [28, 0, 0, -18]);
-  const scrollOpacity = useTransform(scrollYProgress, [0, 0.2, 0.85, 1], [0.45, 1, 1, 0.65]);
+  const scrollScale = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [0.95, 1, 1, 0.98]);
+  const scrollRotateX = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [4, 0, 0, -3]);
+  const scrollY = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [24, 0, 0, -14]);
+  const scrollOpacity = useTransform(scrollYProgress, [0, 0.18, 0.85, 1], [0.5, 1, 1, 0.7]);
 
-  // Cursor-driven 3D spatial tilt & drift
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
   const smoothX = useSpring(pointerX, { stiffness: 120, damping: 22 });
   const smoothY = useSpring(pointerY, { stiffness: 120, damping: 22 });
 
-  const cursorRotateY = useTransform(smoothX, [0, 1], [-tiltIntensity, tiltIntensity]);
-  const cursorRotateX = useTransform(smoothY, [0, 1], [tiltIntensity, -tiltIntensity]);
-  const cursorX = useTransform(smoothX, [0, 1], [-depthShift, depthShift]);
-  const cursorY = useTransform(smoothY, [0, 1], [-depthShift * 0.6, depthShift * 0.6]);
+  const cursorRotateY = useTransform(smoothX, [0, 1], [-effectiveTilt, effectiveTilt]);
+  const cursorRotateX = useTransform(smoothY, [0, 1], [effectiveTilt, -effectiveTilt]);
+  const cursorX = useTransform(smoothX, [0, 1], [-effectiveShift, effectiveShift]);
+  const cursorY = useTransform(smoothY, [0, 1], [-effectiveShift * 0.6, effectiveShift * 0.6]);
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
-    if (!finePointer) return;
-    setCanTrackPointer(true);
+    if (!canTrackPointer) return;
 
     const onPointerMove = (e: PointerEvent) => {
       pointerX.set(e.clientX / window.innerWidth);
@@ -64,9 +64,9 @@ export function SpatialBlock3D({
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     return () => window.removeEventListener('pointermove', onPointerMove);
-  }, [pointerX, pointerY, shouldReduceMotion]);
+  }, [pointerX, pointerY, canTrackPointer]);
 
-  if (shouldReduceMotion) {
+  if (reducedMotion) {
     return <div className={className}>{children}</div>;
   }
 

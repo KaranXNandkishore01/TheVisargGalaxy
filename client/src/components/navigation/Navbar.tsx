@@ -91,7 +91,7 @@ export function Navbar() {
           className="group flex items-center gap-3 rounded-xl px-1.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06BBD9]"
         >
           <VisargLogo variant="nav" />
-          <span className="font-display text-base font-extrabold tracking-tight text-white drop-shadow-[0_1px_10px_rgba(8,123,250,0.28)] transition-colors group-hover:text-[#06BBD9] sm:text-lg lg:text-xl">
+          <span className="whitespace-nowrap font-display text-sm font-extrabold tracking-tight text-white drop-shadow-[0_1px_10px_rgba(8,123,250,0.28)] transition-colors group-hover:text-[#06BBD9] sm:text-lg lg:text-xl">
             The Visarg Galaxy
           </span>
         </Link>

@@ -1,6 +1,6 @@
-import { useReducedMotion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { useDeviceProfile } from '@/hooks/useDeviceProfile';
 
 interface WebGLSplineUniverseProps {
   /** Normalized scroll progress [0..1] for opening/flying through the 3D spline scene */
@@ -9,24 +9,24 @@ interface WebGLSplineUniverseProps {
 
 /**
  * Interactive WebGL + 3D Spline Universe powered by Three.js.
- * Renders CatmullRom spline ribbons, a deep cosmic particle field, and an
- * orbital core that reacts to mouse cursor movement and scroll depth.
+ * Automatically scales particle count, tube geometry detail, and pixel ratio
+ * across mobile, tablet, and desktop devices.
  */
 export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef(scrollProgress);
-  const shouldReduceMotion = useReducedMotion();
+  const { webglQuality, pixelRatioCap, isTouch } = useDeviceProfile();
 
   scrollRef.current = scrollProgress;
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || shouldReduceMotion) return;
+    if (!container || webglQuality === 'off') return;
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: webglQuality !== 'light',
         alpha: true,
         powerPreference: 'high-performance',
       });
@@ -37,7 +37,7 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -60,6 +60,8 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
     cyanLight.position.set(5, -3, 6);
     scene.add(cyanLight);
 
+    const tubeSegments = webglQuality === 'light' ? 48 : webglQuality === 'medium' ? 72 : 96;
+
     // 3D Spline Curves (Left & Right Ribbons that part open on scroll)
     const createSplineRibbon = (mirror: number, colorHex: number) => {
       const points = [
@@ -70,7 +72,7 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
         new THREE.Vector3(mirror * 1.8, 6.0, -3.5),
       ];
       const curve = new THREE.CatmullRomCurve3(points);
-      const geometry = new THREE.TubeGeometry(curve, 96, 0.055, 12, false);
+      const geometry = new THREE.TubeGeometry(curve, tubeSegments, 0.055, 10, false);
       const material = new THREE.MeshStandardMaterial({
         color: colorHex,
         emissive: colorHex,
@@ -112,9 +114,9 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
     const orbitalMesh = new THREE.Mesh(orbitalGeo, orbitalMat);
     scene.add(orbitalMesh);
 
-    // Cosmic Particle Field
-    const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 320 : 750;
+    // Cosmic Particle Field (auto-scaled by device tier)
+    const particleCount =
+      webglQuality === 'light' ? 180 : webglQuality === 'medium' ? 420 : 750;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
@@ -155,6 +157,7 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
     const currentMouse = { x: 0, y: 0 };
 
     const handlePointerMove = (e: PointerEvent) => {
+      if (isTouch) return;
       targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
       targetMouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
     };
@@ -223,9 +226,9 @@ export function WebGLSplineUniverse({ scrollProgress = 0 }: WebGLSplineUniverseP
         container.removeChild(renderer.domElement);
       }
     };
-  }, [shouldReduceMotion]);
+  }, [webglQuality, pixelRatioCap, isTouch]);
 
-  if (shouldReduceMotion) return null;
+  if (webglQuality === 'off') return null;
 
   return (
     <div

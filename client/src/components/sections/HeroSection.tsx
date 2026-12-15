@@ -73,7 +73,7 @@ export function HeroSection() {
       id="hero"
       ref={containerRef}
       onMouseMove={handleHeroMouseMove}
-      className="relative flex min-h-screen items-center overflow-hidden bg-transparent pt-24 pb-16"
+      className="relative flex min-h-[100dvh] items-center overflow-hidden bg-transparent pt-24 pb-16"
     >
       {/* Subtle Perspective Depth Grid */}
       <div
@@ -114,6 +114,19 @@ export function HeroSection() {
           />
         </div>
       )}
+
+      {/* Mobile/Tablet Ambient Visarg Symbol Watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-24 flex justify-center lg:hidden"
+      >
+        <img
+          src={STUDIO_CONFIG.symbolPath}
+          alt=""
+          draggable={false}
+          className="h-56 w-56 select-none object-contain opacity-15 sm:h-72 sm:w-72"
+        />
+      </div>
 
       {/* Official Standalone Visarg Symbol in Hero Background with 3D Depth */}
       <motion.div
@@ -171,7 +184,7 @@ export function HeroSection() {
           </motion.div>
 
           {/* Layered Staggered Headline with Hover Reaction */}
-          <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+          <h1 className="font-display text-[clamp(2.3rem,7.4vw,5.25rem)] font-bold leading-[0.98] tracking-tight text-white">
             {headlineLines.map((line, index) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span
