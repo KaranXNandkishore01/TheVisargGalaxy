@@ -35,7 +35,7 @@ export function InsightsSection() {
       .catch(() => {});
   }, []);
 
-  const articles = [...liveBlogs, ...INSIGHT_ARTICLES];
+  const articles = liveBlogs.length > 0 ? liveBlogs : INSIGHT_ARTICLES;
   return (
     <section
       id="insights"

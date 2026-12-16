@@ -51,7 +51,7 @@ export function PortfolioSection() {
       .catch(() => {});
   }, []);
 
-  const allProjects = [...liveProjects, ...PROJECTS];
+  const allProjects = liveProjects.length > 0 ? liveProjects : PROJECTS;
 
   const filteredProjects =
     selectedCategory === 'All'

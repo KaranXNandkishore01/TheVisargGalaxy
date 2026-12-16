@@ -94,7 +94,7 @@ export function ServicesSection() {
       .catch(() => {});
   }, []);
 
-  const pillars = [...SERVICE_PILLARS, ...liveServices];
+  const pillars = liveServices.length > 0 ? liveServices : SERVICE_PILLARS;
 
   return (
     <section

@@ -131,6 +131,47 @@
   color: #475569 !important;
 }
 
+/* Accessible rich ocean-blue for cyan accents on light surfaces (WCAG AA+) */
+[data-theme='light'] .text-\[\#06BBD9\] {
+  color: #0369A1 !important;
+}
+
+[data-theme='light'] .text-\[\#087BFA\] {
+  color: #0558C4 !important;
+}
+
+[data-theme='light'] .text-visarg-gradient {
+  background: linear-gradient(135deg, #0558C4 0%, #0284C7 55%, #008FA8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+[data-theme='light'] .hover\:text-white:hover,
+[data-theme='light'] .group:hover .group-hover\:text-white {
+  color: #0558C4 !important;
+}
+
+[data-theme='light'] .hover\:text-\[\#06BBD9\]:hover,
+[data-theme='light'] .group:hover .group-hover\:text-\[\#06BBD9\] {
+  color: #0369A1 !important;
+}
+
+/* Status alert readability in light mode */
+[data-theme='light'] .text-emerald-200,
+[data-theme='light'] .text-emerald-100 {
+  color: #065F46 !important;
+}
+
+[data-theme='light'] .text-rose-200,
+[data-theme='light'] .text-rose-400 {
+  color: #BE123C !important;
+}
+
+[data-theme='light'] .text-amber-300 {
+  color: #B45309 !important;
+}
+
 [data-theme='light'] .border-white\/\[0\.06\],
 [data-theme='light'] .border-white\/\[0\.08\],
 [data-theme='light'] .border-white\/\[0\.1\],
