@@ -45,7 +45,7 @@ export function InsightsSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeader
-              eyebrow="Insights & Perspectives"
+              eyebrow="Galaxy.O"
               title="Thoughts Beyond the Ordinary."
               subtitle="Sample editorial explorations on design systems, full-stack engineering, and applied AI."
             />
@@ -55,7 +55,7 @@ export function InsightsSection() {
               to="/insights"
               className="inline-flex items-center gap-2 text-sm font-medium text-[#06BBD9] transition-colors hover:text-white"
             >
-              <span>Read all insights</span>
+              <span>Explore Galaxy.O</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Reveal>

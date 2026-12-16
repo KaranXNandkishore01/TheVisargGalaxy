@@ -72,7 +72,7 @@ export default function ArticleDetails() {
         <div className="mt-8">
           <MagneticButton to="/insights" variant="secondary">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to Insights</span>
+            <span>Back to Galaxy.O</span>
           </MagneticButton>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function ArticleDetails() {
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#A1A1AA] transition-colors hover:text-[#06BBD9]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to Insights</span>
+            <span>Back to Galaxy.O</span>
           </Link>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">

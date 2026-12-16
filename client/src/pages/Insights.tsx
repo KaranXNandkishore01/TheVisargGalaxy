@@ -19,7 +19,7 @@ export default function Insights() {
   const [selectedCategory, setSelectedCategory] = useState<'All' | InsightCategory>('All');
 
   usePageMeta(
-    'Insights — The Visarg Galaxy',
+    'Galaxy.O — The VisarG Galaxy',
     'Editorial perspectives on brand design, software architecture, and human-centered artificial intelligence.'
   );
 
@@ -33,7 +33,7 @@ export default function Insights() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#06BBD9]">
-            Insights &amp; Editorial
+            Galaxy.O &amp; Editorial
           </p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-[1.04] text-white sm:text-6xl">
             Thoughts Beyond <span className="text-visarg-gradient">the Ordinary.</span>

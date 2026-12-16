@@ -7,7 +7,7 @@ function normalizeApiBaseUrl(raw?: string): string {
 }
 
 export const STUDIO_CONFIG = {
-  brandName: 'The Visarg Galaxy',
+  brandName: 'The VisarG Galaxy',
   tagline: 'Where Visual Craftsmanship Meets Intelligent Engineering.',
   displayEmail: 'support@thevisarggalaxy.com',
   contactEmail:

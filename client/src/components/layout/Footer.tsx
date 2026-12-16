@@ -106,7 +106,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/insights" className="transition-colors hover:text-white">
-                  Insights
+                  Galaxy.O
                 </Link>
               </li>
               <li>

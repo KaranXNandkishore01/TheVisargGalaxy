@@ -19,7 +19,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Services', to: '/services', sectionId: 'services' },
   { label: 'Work', to: '/work', sectionId: 'work' },
   { label: 'Process', to: '/#process', sectionId: 'process' },
-  { label: 'Insights', to: '/insights', sectionId: 'insights' },
+  { label: 'Galaxy.O', to: '/insights', sectionId: 'insights' },
 ];
 
 export function Navbar() {
@@ -112,12 +112,17 @@ export function Navbar() {
         {/* Left: Official Visarg Galaxy Logo */}
         <Link
           to="/"
-          aria-label="The Visarg Galaxy — Home"
+          aria-label="The VisarG Galaxy — Home"
           className="group flex items-center gap-3 rounded-xl px-1.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06BBD9]"
         >
           <VisargLogo variant="nav" />
-          <span className="whitespace-nowrap font-display text-sm font-extrabold tracking-tight text-white drop-shadow-[0_1px_10px_rgba(8,123,250,0.28)] transition-colors group-hover:text-[#06BBD9] sm:text-lg lg:text-xl">
-            The Visarg Galaxy
+          <span className="flex flex-col leading-none">
+            <span className="whitespace-nowrap font-display text-sm font-extrabold tracking-tight text-white drop-shadow-[0_1px_10px_rgba(8,123,250,0.28)] transition-colors group-hover:text-[#06BBD9] sm:text-lg lg:text-xl">
+              The VisarG Galaxy
+            </span>
+            <span className="mt-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.28em] text-[#06BBD9] sm:text-[10px]">
+              INDORE
+            </span>
           </span>
         </Link>
 
