@@ -29,3 +29,12 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
+
+if (
+  env.NODE_ENV === 'production' &&
+  env.JWT_SECRET === 'visarg-galaxy-dev-secret-change-me'
+) {
+  console.warn(
+    '[Security] Warning: Using default JWT_SECRET in production. Set a strong JWT_SECRET environment variable.'
+  );
+}

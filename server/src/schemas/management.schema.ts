@@ -1,5 +1,19 @@
 import { z } from 'zod';
 
+const SAFE_IMAGE_REGEX =
+  /^(https?:\/\/|\/assets\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i;
+
+const safeImageUrlSchema = z
+  .string()
+  .trim()
+  .max(3_000_000)
+  .refine(
+    (val) => val === '' || SAFE_IMAGE_REGEX.test(val),
+    'Image must be an http(s) URL, /assets/ path, or base64 image.'
+  )
+  .optional()
+  .default('');
+
 export const adminLoginSchema = z.object({
   userId: z.string().trim().min(1, 'User ID is required.'),
   password: z.string().min(1, 'Password is required.'),
@@ -35,7 +49,7 @@ export const projectSchema = z.object({
   overview: z.string().trim().min(10).max(3000),
   challenge: z.string().trim().max(2000).optional().default(''),
   approach: z.string().trim().max(2000).optional().default(''),
-  imageUrl: z.string().trim().max(3_000_000).optional().default(''),
+  imageUrl: safeImageUrlSchema,
   architecture: z.array(z.string().trim().min(1)).default([]),
   deliverables: z.array(z.string().trim().min(1)).default([]),
   aspect: z.enum(['wide', 'tall', 'square']).default('wide'),
@@ -47,7 +61,7 @@ export const blogPostSchema = z.object({
   title: z.string().trim().min(3).max(180),
   category: z.enum(['Design', 'Technology', 'AI', 'Business', 'Digital Innovation']),
   readingTime: z.string().trim().max(40).optional().default('5 min read'),
-  coverImage: z.string().trim().max(3_000_000).optional().default(''),
+  coverImage: safeImageUrlSchema,
   excerpt: z.string().trim().min(10).max(500),
   content: z.array(z.string().trim().min(1)).min(1, 'At least one paragraph is required.'),
   authorNote: z.string().trim().max(160).optional().default('The Visarg Galaxy Studio'),
@@ -58,7 +72,7 @@ export const teamMemberSchema = z.object({
   name: z.string().trim().min(2, 'Name is required.').max(120),
   designation: z.string().trim().min(2, 'Designation is required.').max(120),
   thought: z.string().trim().min(5, 'Thought is required.').max(600),
-  photoUrl: z.string().trim().max(3_000_000).optional().default(''),
+  photoUrl: safeImageUrlSchema,
   order: z.coerce.number().int().min(1).max(100).optional().default(1),
   isPublished: z.boolean().optional().default(true),
 });

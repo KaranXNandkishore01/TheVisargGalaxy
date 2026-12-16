@@ -48,7 +48,7 @@ export function HeroSection() {
     pointerY.set((e.clientY - rect.top) / rect.height);
   };
 
-  const headlineLines = ['WE TURN', 'IMAGINATION', 'INTO INTELLIGENCE.'];
+  const headlineLines = ['WE TURN', 'IMAGINATION INTO', 'SCALABLE INTELLIGENCE.'];
 
   const pillars = [
     {
@@ -231,7 +231,7 @@ export function HeroSection() {
               <span>Explore Our Universe</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>
-            <MagneticButton to="/contact" variant="secondary">
+            <MagneticButton to="/#order" variant="secondary">
               <span>Start a Project</span>
             </MagneticButton>
           </motion.div>

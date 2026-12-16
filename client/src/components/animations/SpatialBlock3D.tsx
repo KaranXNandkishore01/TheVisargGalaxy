@@ -1,12 +1,11 @@
-import {
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useDeviceProfile } from '@/hooks/useDeviceProfile';
+import {
+  sharedPointerX,
+  sharedPointerY,
+  subscribeSharedPointer,
+} from '@/lib/pointerMotion';
 
 interface SpatialBlock3DProps {
   children: ReactNode;
@@ -17,8 +16,7 @@ interface SpatialBlock3DProps {
 
 /**
  * 3D spatial slab/block wrapper that adapts automatically across mobile, tablet,
- * and desktop: mobile uses clean vertical Z-emergence without horizontal drift,
- * while tablet and desktop add proportional cursor-driven 3D parallax.
+ * and desktop using a single shared pointer listener for smooth 60fps performance.
  */
 export function SpatialBlock3D({
   children,
@@ -44,10 +42,8 @@ export function SpatialBlock3D({
   const scrollY = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [24, 0, 0, -14]);
   const scrollOpacity = useTransform(scrollYProgress, [0, 0.18, 0.85, 1], [0.5, 1, 1, 0.7]);
 
-  const pointerX = useMotionValue(0.5);
-  const pointerY = useMotionValue(0.5);
-  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 22 });
-  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 22 });
+  const smoothX = useSpring(sharedPointerX, { stiffness: 120, damping: 24, mass: 0.3 });
+  const smoothY = useSpring(sharedPointerY, { stiffness: 120, damping: 24, mass: 0.3 });
 
   const cursorRotateY = useTransform(smoothX, [0, 1], [-effectiveTilt, effectiveTilt]);
   const cursorRotateX = useTransform(smoothY, [0, 1], [effectiveTilt, -effectiveTilt]);
@@ -56,15 +52,9 @@ export function SpatialBlock3D({
 
   useEffect(() => {
     if (!canTrackPointer) return;
-
-    const onPointerMove = (e: PointerEvent) => {
-      pointerX.set(e.clientX / window.innerWidth);
-      pointerY.set(e.clientY / window.innerHeight);
-    };
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onPointerMove);
-  }, [pointerX, pointerY, canTrackPointer]);
+    const sub = subscribeSharedPointer();
+    return () => sub.unsubscribe();
+  }, [canTrackPointer]);
 
   if (reducedMotion) {
     return <div className={className}>{children}</div>;

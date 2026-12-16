@@ -69,7 +69,7 @@ export function Footer() {
             </p>
             <div className="mt-6">
               <Link
-                to="/contact"
+                to="/#order"
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-white transition-all hover:border-[#06BBD9]/60 hover:bg-white/[0.07]"
               >
                 <span>Start a Project</span>

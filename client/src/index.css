@@ -68,6 +68,24 @@
 }
 
 /* ==========================================================================
+   DARK THEME TEXT VISIBILITY & CONTRAST BALANCE
+   ========================================================================== */
+:root:not([data-theme='light']) .text-\[\#A1A1AA\] {
+  color: #C2C8D6;
+}
+
+:root:not([data-theme='light']) .text-white\/40,
+:root:not([data-theme='light']) .text-white\/45,
+:root:not([data-theme='light']) .text-white\/50 {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+:root:not([data-theme='light']) .text-white\/55,
+:root:not([data-theme='light']) .text-white\/60 {
+  color: rgba(226, 232, 240, 0.82);
+}
+
+/* ==========================================================================
    COHESIVE LIGHT THEME TRANSFORMATION
    ========================================================================== */
 [data-theme='light'] body {

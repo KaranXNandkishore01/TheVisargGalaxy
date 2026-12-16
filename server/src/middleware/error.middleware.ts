@@ -21,6 +21,22 @@ export function errorHandler(
     return;
   }
 
+  if (err instanceof Error && err.name === 'CastError') {
+    res.status(400).json({
+      success: false,
+      message: 'Invalid record identifier format.',
+    });
+    return;
+  }
+
+  if (err instanceof Error && 'code' in err && (err as { code?: number }).code === 11000) {
+    res.status(409).json({
+      success: false,
+      message: 'A record with that unique identifier or slug already exists.',
+    });
+    return;
+  }
+
   const message =
     env.NODE_ENV === 'production'
       ? 'An unexpected server error occurred.'
