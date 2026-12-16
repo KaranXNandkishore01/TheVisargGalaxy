@@ -22,8 +22,11 @@ export function createApp() {
     })
   );
 
-  const allowedOrigins = env.CORS_ORIGIN.split(',').map((origin) =>
+  const configuredOrigins = env.CORS_ORIGIN.split(',').map((origin) =>
     origin.trim().replace(/\/+$/, '')
+  );
+  const allowedOrigins = Array.from(
+    new Set([...configuredOrigins, 'https://thevisarggalaxyindore.vercel.app'])
   );
   app.use(
     cors({
