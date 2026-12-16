@@ -13,14 +13,27 @@ export function TeamSection() {
       .then((res) => (res.ok ? res.json() : null))
       .then((body: { data?: Array<Record<string, unknown>> } | null) => {
         if (!body?.data?.length) return;
-        const liveMembers: TeamMemberItem[] = body.data.map((item) => ({
-          id: String(item._id || item.name),
-          name: String(item.name),
-          designation: String(item.designation),
-          thought: String(item.thought),
-          photoUrl: String(item.photoUrl || ''),
-          isPlaceholder: false,
-        }));
+        const liveMembers: TeamMemberItem[] = body.data.map((item) => {
+          const designation = String(item.designation);
+          const lower = designation.toLowerCase();
+          let profileUrl: string | undefined;
+          if (lower.includes('founder')) {
+            profileUrl = 'https://www.linkedin.com/in/karanxprajapatix1/';
+          } else if (lower.includes('sketch')) {
+            profileUrl = 'https://www.instagram.com/palak__art_/';
+          } else if (lower.includes('core') || lower.includes('head')) {
+            profileUrl = 'https://www.linkedin.com/in/rohittt02/';
+          }
+          return {
+            id: String(item._id || item.name),
+            name: String(item.name),
+            designation,
+            thought: String(item.thought),
+            photoUrl: String(item.photoUrl || ''),
+            profileUrl,
+            isPlaceholder: false,
+          };
+        });
         setMembers(liveMembers);
       })
       .catch(() => {});
@@ -57,12 +70,29 @@ export function TeamSection() {
               {/* Photo Frame */}
               <div className="relative aspect-square w-full overflow-hidden bg-[#050505]/90 p-3">
                 {member.photoUrl ? (
-                  <img
-                    src={member.photoUrl}
-                    alt={`${member.name} — ${member.designation}`}
-                    loading="lazy"
-                    className="h-full w-full rounded-2xl object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
+                  member.profileUrl ? (
+                    <a
+                      href={member.profileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${member.name} LinkedIn profile`}
+                      className="block h-full w-full cursor-pointer"
+                    >
+                      <img
+                        src={member.photoUrl}
+                        alt={`${member.name} — ${member.designation}`}
+                        loading="lazy"
+                        className="h-full w-full rounded-2xl object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </a>
+                  ) : (
+                    <img
+                      src={member.photoUrl}
+                      alt={`${member.name} — ${member.designation}`}
+                      loading="lazy"
+                      className="h-full w-full rounded-2xl object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  )
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_50%_35%,rgba(8,123,250,0.22),transparent_70%)]">
                     <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#06BBD9]/40 bg-[#080D1B]/80 text-[#06BBD9]">
