@@ -33,21 +33,21 @@ function ServiceVisual({ type }: { type: ServicePillar['visualType'] }) {
     case 'ux':
       return (
         <svg viewBox="0 0 220 140" fill="none" className="h-32 w-full" aria-hidden="true">
-          <rect x="28" y="22" width="164" height="96" rx="10" stroke="rgba(255,255,255,0.18)" />
-          <line x1="28" y1="46" x2="192" y2="46" stroke="rgba(255,255,255,0.12)" />
+          <rect x="28" y="22" width="164" height="96" rx="10" stroke="var(--visarg-svg-line)" />
+          <line x1="28" y1="46" x2="192" y2="46" stroke="var(--visarg-svg-line-soft)" />
           <rect x="44" y="60" width="60" height="42" rx="4" fill="rgba(6,187,217,0.14)" stroke="#06BBD9" />
           <line x1="118" y1="64" x2="174" y2="64" stroke="#087BFA" strokeWidth="2" />
-          <line x1="118" y1="78" x2="162" y2="78" stroke="rgba(255,255,255,0.28)" strokeWidth="2" />
-          <line x1="118" y1="92" x2="148" y2="92" stroke="rgba(255,255,255,0.18)" strokeWidth="2" />
+          <line x1="118" y1="78" x2="162" y2="78" stroke="var(--visarg-svg-line)" strokeWidth="2" />
+          <line x1="118" y1="92" x2="148" y2="92" stroke="var(--visarg-svg-line-soft)" strokeWidth="2" />
         </svg>
       );
     case 'engineering':
       return (
         <svg viewBox="0 0 220 140" fill="none" className="h-32 w-full" aria-hidden="true">
-          <path d="M36 42H184M36 70H184M36 98H184" stroke="rgba(255,255,255,0.1)" strokeDasharray="3 4" />
-          <rect x="42" y="30" width="38" height="24" rx="4" fill="#080D1B" stroke="#087BFA" />
-          <rect x="92" y="58" width="44" height="24" rx="4" fill="#080D1B" stroke="#06BBD9" />
-          <rect x="144" y="86" width="38" height="24" rx="4" fill="#080D1B" stroke="#087BFA" />
+          <path d="M36 42H184M36 70H184M36 98H184" stroke="var(--visarg-svg-line-soft)" strokeDasharray="3 4" />
+          <rect x="42" y="30" width="38" height="24" rx="4" fill="var(--visarg-bg-secondary)" stroke="#087BFA" />
+          <rect x="92" y="58" width="44" height="24" rx="4" fill="var(--visarg-bg-secondary)" stroke="#06BBD9" />
+          <rect x="144" y="86" width="38" height="24" rx="4" fill="var(--visarg-bg-secondary)" stroke="#087BFA" />
           <path d="M80 42H92V58M136 70H144V86" stroke="#06BBD9" strokeWidth="1.3" />
         </svg>
       );
@@ -58,7 +58,7 @@ function ServiceVisual({ type }: { type: ServicePillar['visualType'] }) {
           <line x1="56" y1="70" x2="110" y2="104" stroke="#06BBD9" strokeOpacity="0.6" />
           <line x1="110" y1="36" x2="166" y2="70" stroke="#06BBD9" strokeOpacity="0.6" />
           <line x1="110" y1="104" x2="166" y2="70" stroke="#087BFA" strokeOpacity="0.6" />
-          <line x1="110" y1="36" x2="110" y2="104" stroke="rgba(255,255,255,0.2)" />
+          <line x1="110" y1="36" x2="110" y2="104" stroke="var(--visarg-svg-line)" />
           <circle cx="56" cy="70" r="8" fill="#087BFA" />
           <circle cx="110" cy="36" r="7" fill="#06BBD9" />
           <circle cx="110" cy="104" r="7" fill="#06BBD9" />

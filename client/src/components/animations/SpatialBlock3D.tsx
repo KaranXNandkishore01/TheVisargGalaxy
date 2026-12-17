@@ -27,7 +27,7 @@ export function SpatialBlock3D({
   const ref = useRef<HTMLDivElement>(null);
   const { tier, isTouch, reducedMotion } = useDeviceProfile();
 
-  const scaleFactor = tier === 'mobile' || isTouch ? 0 : tier === 'tablet' ? 0.5 : 1;
+  const scaleFactor = (tier === 'mobile' || isTouch ? 0 : tier === 'tablet' ? 0.5 : 1) * 0.6;
   const effectiveTilt = tiltIntensity * scaleFactor;
   const effectiveShift = depthShift * scaleFactor;
   const canTrackPointer = scaleFactor > 0 && !reducedMotion;

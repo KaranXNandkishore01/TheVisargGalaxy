@@ -78,7 +78,7 @@ export function HeroSection() {
       {/* Subtle Perspective Depth Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_35%,transparent_100%)]"
+        className="hero-depth-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_35%,transparent_100%)]"
       />
 
       {/* Atmospheric Background Lighting */}
@@ -101,7 +101,7 @@ export function HeroSection() {
               opacity: gateOpacity,
               transformOrigin: 'left center',
             }}
-            className="h-full w-1/2 bg-gradient-to-r from-[#050505]/70 via-[#080D1B]/35 to-transparent backdrop-blur-[2px]"
+            className="hero-portal-wing-left h-full w-1/2 backdrop-blur-[2px]"
           />
           <motion.div
             style={{
@@ -110,7 +110,7 @@ export function HeroSection() {
               opacity: gateOpacity,
               transformOrigin: 'right center',
             }}
-            className="h-full w-1/2 bg-gradient-to-l from-[#050505]/70 via-[#080D1B]/35 to-transparent backdrop-blur-[2px]"
+            className="hero-portal-wing-right h-full w-1/2 backdrop-blur-[2px]"
           />
         </div>
       )}
@@ -183,20 +183,30 @@ export function HeroSection() {
             </span>
           </motion.div>
 
-          {/* Layered Staggered Headline with Hover Reaction */}
-          <h1 className="font-display text-[clamp(2.3rem,7.4vw,5.25rem)] font-bold leading-[0.98] tracking-tight text-white">
+          {/* Layered Staggered Headline with Smooth Entrance & Instant Hover */}
+          <h1 className="font-display text-[clamp(2.1rem,6.4vw,4.85rem)] font-bold leading-[1.06] tracking-tight text-white">
             {headlineLines.map((line, index) => (
-              <span key={line} className="block overflow-hidden pb-1">
+              <span key={line} className="block overflow-hidden py-0.5">
                 <motion.span
-                  initial={shouldReduceMotion ? false : { y: '105%', opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  whileHover={shouldReduceMotion ? undefined : { x: 10 }}
-                  transition={{
-                    duration: 0.75,
-                    delay: 0.1 + index * 0.1,
-                    ease: [0.22, 1, 0.36, 1],
+                  initial={shouldReduceMotion ? false : { y: '110%', opacity: 0 }}
+                  animate={{
+                    y: 0,
+                    opacity: 1,
+                    transition: {
+                      duration: 0.75,
+                      delay: 0.1 + index * 0.1,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
                   }}
-                  className={`inline-block cursor-default transition-all duration-300 ${
+                  whileHover={
+                    shouldReduceMotion
+                      ? undefined
+                      : {
+                          x: 8,
+                          transition: { duration: 0.22, delay: 0, ease: [0.22, 1, 0.36, 1] },
+                        }
+                  }
+                  className={`inline-block cursor-default transition-colors duration-200 ${
                     index === 2
                       ? 'text-visarg-gradient hover:drop-shadow-[0_0_24px_rgba(6,187,217,0.35)]'
                       : 'text-white hover:text-[#06BBD9]'

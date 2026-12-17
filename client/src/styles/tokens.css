@@ -18,6 +18,8 @@
   /* Borders & Hairlines */
   --visarg-border-subtle: rgba(255, 255, 255, 0.08);
   --visarg-border-hover: rgba(6, 187, 217, 0.35);
+  --visarg-svg-line: rgba(255, 255, 255, 0.18);
+  --visarg-svg-line-soft: rgba(255, 255, 255, 0.1);
 
   /* Gradients */
   --visarg-gradient-brand: linear-gradient(135deg, #087BFA 0%, #06BBD9 100%);
@@ -40,13 +42,15 @@
 [data-theme='light'] {
   --visarg-bg-primary: #F4F7FC;
   --visarg-bg-pure: #FFFFFF;
-  --visarg-bg-secondary: #E9EFF9;
-  --visarg-bg-elevated: rgba(255, 255, 255, 0.85);
+  --visarg-bg-secondary: #EAF0F9;
+  --visarg-bg-elevated: rgba(255, 255, 255, 0.9);
 
-  --visarg-text-primary: #090D16;
+  --visarg-text-primary: #0B1220;
   --visarg-text-secondary: #475569;
   --visarg-text-muted: #64748B;
 
   --visarg-border-subtle: rgba(15, 23, 42, 0.1);
-  --visarg-border-hover: rgba(8, 123, 250, 0.4);
+  --visarg-border-hover: rgba(5, 88, 196, 0.38);
+  --visarg-svg-line: rgba(15, 23, 42, 0.2);
+  --visarg-svg-line-soft: rgba(15, 23, 42, 0.1);
 }

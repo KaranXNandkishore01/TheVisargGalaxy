@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2, Send, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
@@ -117,7 +118,7 @@ export function QuoteModal({ selection, onClose }: QuoteModalProps) {
   const inputCls =
     'mt-1.5 w-full rounded-xl border border-white/15 bg-[#050505]/90 px-4 py-2.5 text-sm text-white placeholder-white/30 focus:border-[#06BBD9] focus:outline-none focus:ring-1 focus:ring-[#06BBD9]';
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -327,6 +328,7 @@ export function QuoteModal({ selection, onClose }: QuoteModalProps) {
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

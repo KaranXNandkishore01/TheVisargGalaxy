@@ -104,7 +104,7 @@ export function PhilosophySection() {
                     </linearGradient>
                   </defs>
 
-                  <circle cx="200" cy="200" r="140" stroke="rgba(255,255,255,0.08)" strokeDasharray="4 6" />
+                  <circle cx="200" cy="200" r="140" stroke="var(--visarg-svg-line-soft)" strokeDasharray="4 6" />
                   <circle cx="200" cy="200" r="88" stroke="rgba(6,187,217,0.18)" />
 
                   {/* Pentagon connections */}
@@ -130,7 +130,7 @@ export function PhilosophySection() {
                         y1="200"
                         x2={x}
                         y2={y}
-                        stroke={selectedIndex === i ? '#06BBD9' : 'rgba(255,255,255,0.12)'}
+                        stroke={selectedIndex === i ? '#06BBD9' : 'var(--visarg-svg-line)'}
                         strokeWidth={selectedIndex === i ? '2' : '1'}
                       />
                       <motion.circle

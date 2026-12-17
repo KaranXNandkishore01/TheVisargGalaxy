@@ -59,10 +59,24 @@ export function ServicesPricingSection() {
     setQuoteSelection({ serviceLabel, mappedCategory });
   };
 
-  const handleGoToOrderForm = () => {
+  const handleStartProject = (
+    serviceCategory?: QuoteSelection['mappedCategory'],
+    projectName?: string
+  ) => {
+    if (serviceCategory || projectName) {
+      window.dispatchEvent(
+        new CustomEvent('visarg-select-order-service', {
+          detail: {
+            serviceCategory,
+            projectName,
+          },
+        })
+      );
+    }
+
     const orderEl = document.getElementById('order');
     if (orderEl) {
-      orderEl.scrollIntoView({ behavior: 'smooth' });
+      orderEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       navigate('/#order');
     }
@@ -150,10 +164,7 @@ export function ServicesPricingSection() {
                     <button
                       type="button"
                       onClick={() =>
-                        openQuote(
-                          `${service.name} (Starting ${service.startingPrice})`,
-                          service.mappedCategory
-                        )
+                        handleStartProject(service.mappedCategory, service.name)
                       }
                       className="inline-flex w-full items-center justify-between rounded-full border border-white/15 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all hover:border-[#06BBD9]/60 hover:bg-[#087BFA]/15"
                     >
@@ -239,10 +250,7 @@ export function ServicesPricingSection() {
                     <button
                       type="button"
                       onClick={() =>
-                        openQuote(
-                          `${offer.offerNumber}: ${offer.title} (Starting ${offer.startingPrice})`,
-                          offer.mappedCategory
-                        )
+                        handleStartProject(offer.mappedCategory, offer.title)
                       }
                       className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] transition-all ${
                         offer.featured
@@ -344,7 +352,7 @@ export function ServicesPricingSection() {
                 <button
                   type="button"
                   onClick={() =>
-                    openQuote(`${addon.name} (${addon.price})`, addon.mappedCategory)
+                    handleStartProject(addon.mappedCategory, addon.name)
                   }
                   className="shrink-0 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-white transition-colors hover:border-[#06BBD9]/60 hover:bg-[#087BFA]/15"
                 >
@@ -382,7 +390,7 @@ export function ServicesPricingSection() {
         {/* 6. Final Call to Action */}
         <div className="mt-20">
           <Reveal>
-            <div className="rounded-3xl border border-[#06BBD9]/30 bg-[radial-gradient(ellipse_at_top,rgba(8,123,250,0.16),rgba(8,13,27,0.85)_70%)] p-8 text-center backdrop-blur-2xl sm:p-14">
+            <div className="bg-pricing-cta-surface rounded-3xl border border-[#06BBD9]/30 p-8 text-center backdrop-blur-2xl sm:p-14">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#06BBD9]">
                 Start Building
               </p>
@@ -394,7 +402,7 @@ export function ServicesPricingSection() {
                 businesses turn ambitious ideas into practical digital experiences.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <MagneticButton onClick={handleGoToOrderForm} variant="primary">
+                <MagneticButton onClick={() => handleStartProject()} variant="primary">
                   <span>Start Your Project</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </MagneticButton>

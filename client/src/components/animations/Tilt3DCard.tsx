@@ -36,8 +36,9 @@ export function Tilt3DCard({
   const smoothX = useSpring(mouseX, { stiffness: 220, damping: 24, mass: 0.4 });
   const smoothY = useSpring(mouseY, { stiffness: 220, damping: 24, mass: 0.4 });
 
-  const rotateX = useTransform(smoothY, [0, 1], [maxTilt, -maxTilt]);
-  const rotateY = useTransform(smoothX, [0, 1], [-maxTilt, maxTilt]);
+  const effectiveMaxTilt = maxTilt * 0.6;
+  const rotateX = useTransform(smoothY, [0, 1], [effectiveMaxTilt, -effectiveMaxTilt]);
+  const rotateY = useTransform(smoothX, [0, 1], [-effectiveMaxTilt, effectiveMaxTilt]);
 
   const spotlightX = useTransform(smoothX, [0, 1], ['0%', '100%']);
   const spotlightY = useTransform(smoothY, [0, 1], ['0%', '100%']);
