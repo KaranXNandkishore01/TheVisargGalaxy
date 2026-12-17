@@ -23,13 +23,20 @@ export function MainLayout({ children }: MainLayoutProps) {
   useEffect(() => {
     if (hash) {
       const id = hash.replace('#', '');
-      const el = document.getElementById(id);
-      if (el) {
-        setTimeout(() => {
+      let attempts = 0;
+      const tryScroll = () => {
+        const el = document.getElementById(id);
+        if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
-        }, 60);
-        return;
-      }
+          return;
+        }
+        attempts += 1;
+        if (attempts < 20) {
+          window.setTimeout(tryScroll, 50);
+        }
+      };
+      tryScroll();
+      return;
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash]);

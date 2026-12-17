@@ -166,7 +166,7 @@ export default function ProjectDetails() {
               </div>
             </div>
 
-            <MagneticButton to="/contact" variant="primary" className="w-full justify-center">
+            <MagneticButton to="/contact#contact" variant="primary" className="w-full justify-center">
               <span>Discuss a Similar Build</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>

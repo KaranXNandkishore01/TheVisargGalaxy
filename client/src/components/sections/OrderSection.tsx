@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2, Copy, Loader2, ShoppingBag } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Reveal } from '@/components/animations/Reveal';
@@ -76,6 +76,7 @@ export function OrderSection({ embedded = false }: OrderSectionProps) {
     register,
     handleSubmit,
     watch,
+    setValue,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<OrderSchemaType>({
@@ -93,6 +94,23 @@ export function OrderSection({ embedded = false }: OrderSectionProps) {
       website: '',
     },
   });
+
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const customEvent = event as CustomEvent<{
+        serviceCategory?: (typeof SERVICE_OPTIONS)[number];
+        projectName?: string;
+      }>;
+      if (customEvent.detail?.serviceCategory) {
+        setValue('serviceRequired', customEvent.detail.serviceCategory);
+      }
+      if (customEvent.detail?.projectName) {
+        setValue('projectName', customEvent.detail.projectName);
+      }
+    };
+    window.addEventListener('visarg-select-order-service', handler);
+    return () => window.removeEventListener('visarg-select-order-service', handler);
+  }, [setValue]);
 
   const watchedName = watch('clientName');
   const watchedPhone = watch('phone');

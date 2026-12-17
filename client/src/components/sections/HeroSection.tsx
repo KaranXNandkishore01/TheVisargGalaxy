@@ -101,7 +101,7 @@ export function HeroSection() {
               opacity: gateOpacity,
               transformOrigin: 'left center',
             }}
-            className="h-full w-1/2 border-r border-[#087BFA]/20 bg-gradient-to-r from-[#050505]/70 via-[#080D1B]/35 to-transparent backdrop-blur-[2px]"
+            className="h-full w-1/2 bg-gradient-to-r from-[#050505]/70 via-[#080D1B]/35 to-transparent backdrop-blur-[2px]"
           />
           <motion.div
             style={{
@@ -110,7 +110,7 @@ export function HeroSection() {
               opacity: gateOpacity,
               transformOrigin: 'right center',
             }}
-            className="h-full w-1/2 border-l border-[#06BBD9]/20 bg-gradient-to-l from-[#050505]/70 via-[#080D1B]/35 to-transparent backdrop-blur-[2px]"
+            className="h-full w-1/2 bg-gradient-to-l from-[#050505]/70 via-[#080D1B]/35 to-transparent backdrop-blur-[2px]"
           />
         </div>
       )}

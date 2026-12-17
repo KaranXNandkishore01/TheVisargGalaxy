@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { MagneticButton } from '@/components/animations/MagneticButton';
 import { Reveal } from '@/components/animations/Reveal';
 import { AiInnovationSection } from '@/components/sections/AiInnovationSection';
+import { ServicesPricingSection } from '@/components/sections/ServicesPricingSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -37,6 +38,7 @@ export default function Services() {
       </section>
 
       <ServicesSection />
+      <ServicesPricingSection />
       <AiInnovationSection />
     </div>
   );

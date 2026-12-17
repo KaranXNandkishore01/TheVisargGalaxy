@@ -6,6 +6,7 @@ import { PhilosophySection } from '@/components/sections/PhilosophySection';
 import { PortfolioSection } from '@/components/sections/PortfolioSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
+import { ServicesPricingSection } from '@/components/sections/ServicesPricingSection';
 import { StudioIntroSection } from '@/components/sections/StudioIntroSection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -20,6 +21,7 @@ export default function Home() {
       <HeroSection />
       <StudioIntroSection />
       <ServicesSection />
+      <ServicesPricingSection />
       <PortfolioSection />
       <PhilosophySection />
       <ProcessSection />

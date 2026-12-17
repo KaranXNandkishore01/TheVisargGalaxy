@@ -103,7 +103,7 @@ export function AiInnovationSection() {
               </div>
 
               <div className="mt-8">
-                <MagneticButton to="/contact" variant="secondary">
+                <MagneticButton to="/contact#contact" variant="secondary">
                   <span>Discuss an AI Initiative</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </MagneticButton>
