@@ -28,18 +28,31 @@ async function adminFetch<T>(path: string, options: RequestInit = {}): Promise<T
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${STUDIO_CONFIG.apiBaseUrl}${path}`, {
-    ...options,
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${STUDIO_CONFIG.apiBaseUrl}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new Error(
+      'Unable to reach the API server. Please verify the backend service is live and CORS is configured.'
+    );
+  }
 
-  const body = (await res.json()) as { success?: boolean; message?: string; data?: T };
+  let body: { success?: boolean; message?: string; data?: T } = {};
+  const contentType = res.headers.get('content-type') || '';
+  if (contentType.includes('application/json')) {
+    body = (await res.json()) as { success?: boolean; message?: string; data?: T };
+  }
 
   if (!res.ok) {
     if (res.status === 401) {
       clearAdminToken();
     }
-    throw new Error(body.message || 'Request failed.');
+    throw new Error(
+      body.message || `Server returned HTTP ${res.status}. Please check the backend deployment.`
+    );
   }
 
   return body.data as T;
