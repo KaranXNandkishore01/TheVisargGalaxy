@@ -47,7 +47,7 @@ export function createApp() {
 
   app.use(generalRateLimiter);
 
-  app.get('/api/health', (_req, res) => {
+  app.get(['/api/health', '/health'], (_req, res) => {
     res.status(200).json({
       success: true,
       service: 'The Visarg Galaxy API',
