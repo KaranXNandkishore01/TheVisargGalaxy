@@ -27,7 +27,7 @@ export function SpatialBlock3D({
   const ref = useRef<HTMLDivElement>(null);
   const { tier, isTouch, reducedMotion } = useDeviceProfile();
 
-  const scaleFactor = (tier === 'mobile' || isTouch ? 0 : tier === 'tablet' ? 0.5 : 1) * 0.6;
+  const scaleFactor = (tier === 'mobile' || isTouch ? 0 : tier === 'tablet' ? 0.5 : 1) * 0.4;
   const effectiveTilt = tiltIntensity * scaleFactor;
   const effectiveShift = depthShift * scaleFactor;
   const canTrackPointer = scaleFactor > 0 && !reducedMotion;
@@ -42,8 +42,8 @@ export function SpatialBlock3D({
   const scrollY = useTransform(scrollYProgress, [0, 0.35, 0.75, 1], [24, 0, 0, -14]);
   const scrollOpacity = useTransform(scrollYProgress, [0, 0.18, 0.85, 1], [0.5, 1, 1, 0.7]);
 
-  const smoothX = useSpring(sharedPointerX, { stiffness: 120, damping: 24, mass: 0.3 });
-  const smoothY = useSpring(sharedPointerY, { stiffness: 120, damping: 24, mass: 0.3 });
+  const smoothX = useSpring(sharedPointerX, { stiffness: 150, damping: 36, mass: 0.4 });
+  const smoothY = useSpring(sharedPointerY, { stiffness: 150, damping: 36, mass: 0.4 });
 
   const cursorRotateY = useTransform(smoothX, [0, 1], [-effectiveTilt, effectiveTilt]);
   const cursorRotateX = useTransform(smoothY, [0, 1], [effectiveTilt, -effectiveTilt]);
@@ -71,7 +71,6 @@ export function SpatialBlock3D({
           rotateY: canTrackPointer ? cursorRotateY : 0,
           x: canTrackPointer ? cursorX : 0,
           translateY: canTrackPointer ? cursorY : 0,
-          transformStyle: 'preserve-3d',
         }}
         className="will-change-transform"
       >

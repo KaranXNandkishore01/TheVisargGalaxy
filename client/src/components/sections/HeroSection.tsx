@@ -34,8 +34,8 @@ export function HeroSection() {
   // Interactive 3D mouse-driven perspective for the background Visarg symbol
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
-  const smoothPointerX = useSpring(pointerX, { stiffness: 110, damping: 24 });
-  const smoothPointerY = useSpring(pointerY, { stiffness: 110, damping: 24 });
+  const smoothPointerX = useSpring(pointerX, { stiffness: 120, damping: 36 });
+  const smoothPointerY = useSpring(pointerY, { stiffness: 120, damping: 36 });
   const symbolRotateX = useTransform(smoothPointerY, [0, 1], [12, -12]);
   const symbolRotateY = useTransform(smoothPointerX, [0, 1], [-14, 14]);
   const symbolShiftX = useTransform(smoothPointerX, [0, 1], [-18, 18]);
@@ -172,9 +172,16 @@ export function HeroSection() {
           {/* Eyebrow */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.03, borderColor: 'rgba(6,187,217,0.5)' }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
+            whileHover={
+              shouldReduceMotion
+                ? undefined
+                : {
+                    scale: 1.012,
+                    borderColor: 'rgba(6,187,217,0.5)',
+                    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+                  }
+            }
             className="mb-8 inline-flex cursor-default items-center gap-2.5 rounded-full border border-white/15 bg-[#080D1B]/75 px-4 py-1.5 backdrop-blur-xl transition-shadow hover:shadow-[0_0_24px_rgba(6,187,217,0.2)]"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#06BBD9]" aria-hidden="true" />
@@ -276,9 +283,12 @@ export function HeroSection() {
         href="#about"
         aria-label="Scroll down to open the universe"
         initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
-        transition={{ delay: 0.9, duration: 0.6 }}
+        animate={{ opacity: 1, transition: { delay: 0.9, duration: 0.6 } }}
+        whileHover={
+          shouldReduceMotion
+            ? undefined
+            : { scale: 1.03, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } }
+        }
         className="absolute bottom-7 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#A1A1AA] transition-colors hover:text-[#06BBD9] sm:flex"
       >
         <span className="font-mono text-[10px]">Scroll to Open</span>

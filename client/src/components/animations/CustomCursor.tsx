@@ -1,16 +1,17 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function CustomCursor() {
   const shouldReduceMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
   const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
+  const lastHoverRef = useRef(false);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springX = useSpring(cursorX, { stiffness: 420, damping: 32, mass: 0.35 });
-  const springY = useSpring(cursorY, { stiffness: 420, damping: 32, mass: 0.35 });
+  const springX = useSpring(cursorX, { stiffness: 460, damping: 40, mass: 0.3 });
+  const springY = useSpring(cursorY, { stiffness: 460, damping: 40, mass: 0.3 });
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -23,8 +24,13 @@ export function CustomCursor() {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
       const target = e.target as HTMLElement | null;
-      const interactive = target?.closest('a, button, input, select, textarea, [role="button"]');
-      setIsHoveringInteractive(Boolean(interactive));
+      const hovering = Boolean(
+        target?.closest('a, button, input, select, textarea, [role="button"]')
+      );
+      if (hovering !== lastHoverRef.current) {
+        lastHoverRef.current = hovering;
+        setIsHoveringInteractive(hovering);
+      }
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
@@ -46,15 +52,14 @@ export function CustomCursor() {
     >
       <motion.div
         animate={{
-          width: isHoveringInteractive ? 40 : 18,
-          height: isHoveringInteractive ? 40 : 18,
+          scale: isHoveringInteractive ? 2.1 : 1,
           borderColor: isHoveringInteractive ? 'rgba(6, 187, 217, 0.85)' : 'rgba(8, 123, 250, 0.55)',
           backgroundColor: isHoveringInteractive
             ? 'rgba(6, 187, 217, 0.08)'
             : 'rgba(8, 123, 250, 0.05)',
         }}
-        transition={{ duration: 0.2 }}
-        className="rounded-full border backdrop-blur-[1px]"
+        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+        className="h-[18px] w-[18px] rounded-full border will-change-transform"
       />
     </motion.div>
   );

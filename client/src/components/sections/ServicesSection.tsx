@@ -179,7 +179,7 @@ export function ServicesSection() {
                       {pillar.capabilities.map((cap) => (
                         <span
                           key={cap}
-                          className={`rounded-full border px-3 py-1 text-xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-[#06BBD9]/70 hover:text-white hover:shadow-[0_0_16px_rgba(6,187,217,0.28)] ${
+                          className={`rounded-full border px-3 py-1 text-xs transition-[transform,border-color,color,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[#06BBD9]/70 hover:text-white hover:shadow-[0_0_16px_rgba(6,187,217,0.28)] ${
                             isExpanded
                               ? 'border-[#087BFA]/40 bg-[#087BFA]/10 text-white'
                               : 'border-white/10 bg-white/[0.02] text-[#A1A1AA]'

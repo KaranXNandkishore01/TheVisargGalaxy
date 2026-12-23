@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { useRef, useState, type ReactNode } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 interface MagneticButtonProps {
@@ -26,19 +26,25 @@ export function MagneticButton({
   ariaLabel,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
   const shouldReduceMotion = useReducedMotion();
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const springX = useSpring(rawX, { stiffness: 260, damping: 36, mass: 0.35 });
+  const springY = useSpring(rawY, { stiffness: 260, damping: 36, mass: 0.35 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || disabled || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const x = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-    const y = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-    setPosition({ x, y });
+    const x = (e.clientX - (rect.left + rect.width / 2)) * 0.08;
+    const y = (e.clientY - (rect.top + rect.height / 2)) * 0.08;
+    rawX.set(x);
+    rawY.set(y);
   };
 
   const handleMouseLeave = () => {
-    setPosition({ x: 0, y: 0 });
+    rawX.set(0);
+    rawY.set(0);
   };
 
   const variantStyles = {
@@ -50,15 +56,14 @@ export function MagneticButton({
       'text-white/85 hover:text-white border border-transparent hover:border-white/15',
   }[variant];
 
-  const baseStyles = `inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06BBD9] disabled:opacity-50 disabled:cursor-not-allowed ${variantStyles} ${className}`;
+  const baseStyles = `inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-[background-color,border-color,color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06BBD9] disabled:opacity-50 disabled:cursor-not-allowed ${variantStyles} ${className}`;
 
   const content = (
     <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={shouldReduceMotion ? undefined : { x: position.x, y: position.y }}
-      transition={{ type: 'spring', stiffness: 260, damping: 20, mass: 0.2 }}
+      style={shouldReduceMotion ? undefined : { x: springX, y: springY }}
       className="inline-block"
     >
       {to ? (

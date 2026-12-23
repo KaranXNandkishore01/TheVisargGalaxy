@@ -16,8 +16,8 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.7,
-  yOffset = 34,
+  duration = 0.55,
+  yOffset = 22,
   className = '',
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -29,7 +29,7 @@ export function Reveal({
   return (
     <div style={{ perspective: 1000 }} className={className}>
       <motion.div
-        initial={{ opacity: 0, y: yOffset, scale: 0.94, rotateX: 6 }}
+        initial={{ opacity: 0, y: yOffset, scale: 0.97, rotateX: 3 }}
         whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
         viewport={{ once: true, amount: 0.14 }}
         transition={{

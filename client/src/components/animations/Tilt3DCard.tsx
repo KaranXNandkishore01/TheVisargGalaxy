@@ -33,8 +33,8 @@ export function Tilt3DCard({
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
 
-  const smoothX = useSpring(mouseX, { stiffness: 220, damping: 24, mass: 0.4 });
-  const smoothY = useSpring(mouseY, { stiffness: 220, damping: 24, mass: 0.4 });
+  const smoothX = useSpring(mouseX, { stiffness: 200, damping: 36, mass: 0.45 });
+  const smoothY = useSpring(mouseY, { stiffness: 200, damping: 36, mass: 0.45 });
 
   const effectiveMaxTilt = maxTilt * 0.6;
   const rotateX = useTransform(smoothY, [0, 1], [effectiveMaxTilt, -effectiveMaxTilt]);
@@ -77,10 +77,9 @@ export function Tilt3DCard({
         style={{
           rotateX,
           rotateY,
-          transformStyle: 'preserve-3d',
         }}
-        whileHover={{ scale: 1.012 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        whileHover={{ scale: 1.004 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className={`relative h-full will-change-transform ${className}`}
       >
         <motion.div
