@@ -68,7 +68,7 @@ export function TeamSection() {
               className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.1] bg-[#080D1B]/60 backdrop-blur-xl transition-colors duration-300 hover:border-[#06BBD9]/50 hover:shadow-[0_20px_50px_-18px_rgba(8,123,250,0.35)]"
             >
               {/* Photo Frame */}
-              <div className="relative aspect-square w-full overflow-hidden bg-[#050505]/90 p-3">
+              <div className="relative aspect-square w-full overflow-hidden bg-white p-3">
                 {member.photoUrl ? (
                   member.profileUrl ? (
                     <a
@@ -82,7 +82,7 @@ export function TeamSection() {
                         src={member.photoUrl}
                         alt={`${member.name} — ${member.designation}`}
                         loading="lazy"
-                        className="h-full w-full rounded-2xl object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.03]"
+                        className="h-full w-full rounded-2xl bg-white object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.015]"
                       />
                     </a>
                   ) : (
@@ -90,7 +90,7 @@ export function TeamSection() {
                       src={member.photoUrl}
                       alt={`${member.name} — ${member.designation}`}
                       loading="lazy"
-                      className="h-full w-full rounded-2xl object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="h-full w-full rounded-2xl bg-white object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.015]"
                     />
                   )
                 ) : (

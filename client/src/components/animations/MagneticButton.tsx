@@ -30,14 +30,14 @@ export function MagneticButton({
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const springX = useSpring(rawX, { stiffness: 260, damping: 36, mass: 0.35 });
-  const springY = useSpring(rawY, { stiffness: 260, damping: 36, mass: 0.35 });
+  const springX = useSpring(rawX, { stiffness: 320, damping: 48, mass: 0.3 });
+  const springY = useSpring(rawY, { stiffness: 320, damping: 48, mass: 0.3 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || disabled || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const x = (e.clientX - (rect.left + rect.width / 2)) * 0.08;
-    const y = (e.clientY - (rect.top + rect.height / 2)) * 0.08;
+    const x = (e.clientX - (rect.left + rect.width / 2)) * 0.04;
+    const y = (e.clientY - (rect.top + rect.height / 2)) * 0.04;
     rawX.set(x);
     rawY.set(y);
   };

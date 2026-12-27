@@ -34,12 +34,12 @@ export function HeroSection() {
   // Interactive 3D mouse-driven perspective for the background Visarg symbol
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
-  const smoothPointerX = useSpring(pointerX, { stiffness: 120, damping: 36 });
-  const smoothPointerY = useSpring(pointerY, { stiffness: 120, damping: 36 });
-  const symbolRotateX = useTransform(smoothPointerY, [0, 1], [12, -12]);
-  const symbolRotateY = useTransform(smoothPointerX, [0, 1], [-14, 14]);
-  const symbolShiftX = useTransform(smoothPointerX, [0, 1], [-18, 18]);
-  const symbolShiftY = useTransform(smoothPointerY, [0, 1], [-18, 18]);
+  const smoothPointerX = useSpring(pointerX, { stiffness: 180, damping: 48 });
+  const smoothPointerY = useSpring(pointerY, { stiffness: 180, damping: 48 });
+  const symbolRotateX = useTransform(smoothPointerY, [0, 1], [6, -6]);
+  const symbolRotateY = useTransform(smoothPointerX, [0, 1], [-7, 7]);
+  const symbolShiftX = useTransform(smoothPointerX, [0, 1], [-9, 9]);
+  const symbolShiftY = useTransform(smoothPointerY, [0, 1], [-9, 9]);
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (shouldReduceMotion || !containerRef.current) return;
@@ -177,7 +177,7 @@ export function HeroSection() {
               shouldReduceMotion
                 ? undefined
                 : {
-                    scale: 1.012,
+                    scale: 1.006,
                     borderColor: 'rgba(6,187,217,0.5)',
                     transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
                   }
@@ -209,7 +209,7 @@ export function HeroSection() {
                     shouldReduceMotion
                       ? undefined
                       : {
-                          x: 8,
+                          x: 4,
                           transition: { duration: 0.22, delay: 0, ease: [0.22, 1, 0.36, 1] },
                         }
                   }
@@ -287,7 +287,7 @@ export function HeroSection() {
         whileHover={
           shouldReduceMotion
             ? undefined
-            : { scale: 1.03, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } }
+            : { scale: 1.015, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } }
         }
         className="absolute bottom-7 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#A1A1AA] transition-colors hover:text-[#06BBD9] sm:flex"
       >
